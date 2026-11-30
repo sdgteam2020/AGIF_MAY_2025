@@ -379,7 +379,6 @@ $('#calculateButton').on('click', function () {
         },
         error: function (error) {
             btn.prop('disabled', false).text(originalText);
-            console.error("Error calculating maturity:", error);
             Swal.fire({
                 title: 'Error',
                 text: 'Something went wrong while calculating maturity.',
@@ -409,7 +408,6 @@ function formatDateToReadable(dateString) {
             });
         }
     } catch (error) {
-        console.error('Error formatting date:', error);
         return dateString;
     }
 

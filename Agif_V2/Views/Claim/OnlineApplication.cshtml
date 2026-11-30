@@ -23,12 +23,13 @@
         PurposeTypeText = "Renovation-Repair of House";
     }
     else
-        PurposeTypeText = "Special Waiver";
+        PurposeTypeText = "Education of Ward";
 
 }
 
 
 <link href="~/css/onlineapplication.css" rel="stylesheet" />
+<link href="~/css/maturityapplication-wizard.css" rel="stylesheet" />
 <script src="~/js/crypto-js.min.js"></script>
 @*@Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
 
@@ -53,9 +54,12 @@
 
     <div class="pagetitletwo position-relative text-center mb-3">
         <h1>Application Form <span id="loanTypeSpan">@PurposeTypeText</span></h1>
-        <button class="btn btn-secondary position-absolute end-0 top-50 translate-middle-y mt-minus-29" id="toggleAll">Expand All</button>
     </div>
 
+
+    <div class="application-wizard-header">
+        <div id="wizardProgress" class="wizard-progress" aria-label="Application progress"></div>
+    </div>
     <div class="accordion" id="formAccordion">
         <form id="myMaturityForm" novalidate class="needs-validation mb-8" name="myForm" method="post" action="/Claim/OnlineApplication" enctype="multipart/form-data">
             <!-- Personal Info -->
@@ -117,9 +121,7 @@
                                     <div class="row">
                                         <div class="col-4 col-md-4">
                                             <div class="input-group mb-2">
-                                                <div class="col-md-2">
                                                     <span class="input-group-text">👮</span>
-                                                </div>
                                                 <div class="col-md-10">
                                                     <select class="select form-select" data-mdb-filter="true" id="oldArmyPrefix" name="ClaimCommonData.OldArmyPrefix" required data-oldarmy-prefix="@if (Model.ClaimCommonData != null)
                                                         {
@@ -180,9 +182,7 @@
                                     <div class="form-outline" data-mdb-input-init>
                                         <input type="text" id="txtApplicantName" name="ClaimCommonData.ApplicantName" class="form-control" value="@Model.ClaimCommonData?.ApplicantName" required maxlength="20"/>
                                         <label class="form-label" for="armyNumber">Applicant Name</label>
-                                        <div class="invalid-feedback">
-                                            Please choose a username.
-                                        </div>
+
                                     </div>
                                 </div>
                                 @Html.ValidationMessageFor(m => m.ClaimCommonData.ApplicantName, "", new { @class = "text-danger" })
@@ -1482,11 +1482,29 @@
 
             }
             }
-            <div class="col-md-12">
-                <div class="mt-4 text-center">
-                    <button class="btn btn-primary" id="btn-save" type="submit">Next</button>
+            <div class="wizard-navigation">
+                <button type="button"
+                        id="wizardPrevious"
+                        class="btn btn-outline-secondary wizard-btn">
+                    ← Previous
+                </button>
 
+                <div class="wizard-step-count">
+                    Step <span id="currentStepNumber">1</span>
+                    of <span id="totalStepNumber">1</span>
                 </div>
+
+                <button type="button"
+                        id="wizardNext"
+                        class="btn btn-primary wizard-btn">
+                    Next →
+                </button>
+
+                <button type="submit"
+                        id="btn-save"
+                        class="btn btn-success wizard-btn d-none">
+                    Submit Application
+                </button>
             </div>
             <div class="col-md-12 mt-10px" id="msgerror">
             </div>
@@ -1526,5 +1544,6 @@
 <script type="text/javascript" src="~/js/mdb/new-prism.js"></script>
 <script type="text/javascript" src="~/js/mdb/mdbsnippet.min.js"></script>
 <script type="text/javascript" src="~/js/mdb/mdb.min.js"></script>
+<script src="~/devjs/maturityapplicationWizard.js"></script>
 
 

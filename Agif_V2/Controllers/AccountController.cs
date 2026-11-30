@@ -243,7 +243,9 @@ namespace Agif_V2.Controllers
             }
 
             HttpContext.Session.SetString("UserGUID", user.Id.ToString());
-            return RedirectToAction("Index", "Default");
+            //return RedirectToAction("Index", "Default");
+            return RedirectToAction("Index", "Home");
+
         }
 
         private async Task<IActionResult> HandleFailedLogin(Microsoft.AspNetCore.Identity.SignInResult result, LoginViewModel model, ApplicationUser user)

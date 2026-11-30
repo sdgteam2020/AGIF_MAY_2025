@@ -25,7 +25,6 @@ function isDataTableLoaded() {
 }
 
 function showDataTableError() {
-    console.error('DataTables library is not loaded!');
     alert('DataTables library is not loaded. Please check your script references.');
 }
 
@@ -127,9 +126,7 @@ function createAjaxConfig(url, token) {
 }
 
 function handleAjaxError(xhr, error, code) {
-    console.error('Error loading data:', error);
-    console.error('XHR:', xhr);
-    console.error('Code:', code);
+   
     alert('Error loading data. Please try again.');
 }
 

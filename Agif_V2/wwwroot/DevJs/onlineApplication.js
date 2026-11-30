@@ -188,6 +188,19 @@ function callingCommonFunctions() {
         }
     });
 
+    $("#unitSearchInput").on("input", function () {
+
+        // Allow only alphabets and numbers
+        this.value = this.value.replace(/[^a-zA-Z0-9]/g, "");
+
+        // Maximum 15 characters
+        if (this.value.length > 15) {
+            this.value = this.value.substring(0, 15);
+        }
+
+    });
+
+
     $("#companyName,#modelName,#PCA_companyName,#PCA_modelName").on("input", function () {
         if (this.value.length > 50) {
             this.value = this.value.substring(0, 50);
@@ -207,12 +220,26 @@ function callingCommonFunctions() {
     });
 
     $("#emailId").on("input", function () {
-        if (this.value.length > 64) {
-            this.value = this.value.substring(0, 64);
+        if (this.value.length > 60) {
+            this.value = this.value.substring(0, 60);
         }
     });
 
-
+    $("#txtApplicantName").on("input", function () {
+        if (this.value.length > 20) {
+            this.value = this.value.substring(0, 20);
+        }
+    });
+    $("#armyNumber,#oldArmyNo").on("input", function () {
+        if (this.value.length > 8) {
+            this.value = this.value.substring(0, 8);
+        }
+    });
+    $("#mobileNo").on("input", function () {
+        if (this.value.length > 10) {
+            this.value = this.value.substring(0, 10);
+        }
+    });
 
     $("#DL_IssuingAuth").on("input", function () {
         if (this.value.length > 100) {
@@ -1295,7 +1322,7 @@ function SetRetDate() {
             });
         }
     } else {
-        console.error('Invalid date string.');
+        alert('Invalid date string.');
     }
 }
 function calculateResidualService() {
@@ -1375,7 +1402,7 @@ function updateRetDateOnPromotionDateSelection() {
         $('#dateOfRetirement').val(formattedDate);
         calculateResidualService();
     } else {
-        console.error('Invalid date string.');
+        alert('Invalid date string.');
     }
 }
 function extensionOfService() {
@@ -1438,7 +1465,7 @@ function extensionOfService() {
                 $('#dateOfRetirement').val(globleRetirementDate.value);
                 calculateResidualService();
             } else {
-                console.error('Global retirement date not available');
+                alert('Global retirement date not available');
             }
         }
 
@@ -1499,7 +1526,7 @@ function fetchPCDA_PAO() {
             },
             error: function (xhr, status, error) {
                 alert("Data Not loaded!"); 
-                console.error('AJAX error:', error);  
+                alert('AJAX error:', error);  
             }
         });
     }
@@ -1927,11 +1954,11 @@ function checkCORegistration() {
                 }
             },
             error: function () {
-                console.error("Failed to check CO registration");
+                alert("Failed to check CO registration");
             }
         });
     } catch (err) {
-        console.error("AJAX error", err);
+        alert("AJAX error", err);
     }
 }
 
@@ -2029,11 +2056,11 @@ function checkUnitSameOrNot(ArmyNo) {
                     }
                 },
                 error: function () {
-                    console.error("Failed to check CO registration");
+                    alert("Failed to check CO registration");
                 }
             });
         } catch (err) {
-            console.error("AJAX error", err);
+            alert("AJAX error", err);
         }
     }
 
@@ -2669,6 +2696,8 @@ function setInputValueWithFloatingLabel(inputId, value) {
     $input.val(value);
 
     $input.addClass('active');
+    setOutlineActive(inputId);
+
 }
 function findDataWithArmyNumber() {
     $('#armyNumber').on('blur', function () {
@@ -2758,7 +2787,7 @@ function findDataWithArmyNumber() {
 
                 },
                 error: function (xhr, status, error) {
-                    console.error("Error fetching data:", error);
+                    alert("Error fetching data:", error);
                 }
             });
         }
@@ -2890,7 +2919,7 @@ function findDataWithApplicationId() {
 
             },
             error: function (xhr, status, error) {
-                console.error("Error fetching data:", error);
+                alert("Error fetching data:", error);
             }
         });
     }

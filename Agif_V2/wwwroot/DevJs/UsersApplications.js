@@ -26,7 +26,7 @@
     $('#acceptButton').on('click', function () {
         const applnId = $("#spnapplicationId").html();
         const icNo = $("#IcNo").val();
-        const type = $("#UserType").val() || "Loan"; 
+        const type = $("#UserType").val() || "Loan";
         const $remarkField = $("#txtRemark");
         let remarkValue = $remarkField.val().trim();
         if (remarkValue === "") {
@@ -36,12 +36,12 @@
             title: "Are you sure?",
             text: "Do you want to approve!",
             icon: "warning",
-            iconColor: "#f1c40f", 
-            background: "#fff8e1", 
-            color: "#333",         
+            iconColor: "#f1c40f",
+            background: "#fff8e1",
+            color: "#333",
             showCancelButton: true,
-            confirmButtonColor: "#f39c12", 
-            cancelButtonColor: "#d33",  
+            confirmButtonColor: "#f39c12",
+            cancelButtonColor: "#d33",
             confirmButtonText: "✅ Yes, approve it!",
             cancelButtonText: "❌ Cancel",
             customClass: {
@@ -58,7 +58,7 @@
     });
     $("#RejectButton").on('click', function () {
         const applnId = $("#spnapplicationId").html();
-        const type = $("#UserType").val() || "Loan"; 
+        const type = $("#UserType").val() || "Loan";
         const $remarkField = $("#txtRemark");
         let remarkValue = $remarkField.val().trim();
         if (remarkValue === "") {
@@ -211,9 +211,9 @@ function GetApplicationList(status, endpoint) {
     if (status == 2 || status == 102) {
         digitalSignColumnIndex = dynamicColumns.length;
         dynamicColumns.push({
-            data: "digitalSignDate", 
+            data: "digitalSignDate",
             name: "digitalSignDate",
-            orderable: true, 
+            orderable: true,
             render: function (data, type, row) {
                 return data || 'N/A';
             }
@@ -243,7 +243,7 @@ function GetApplicationList(status, endpoint) {
                             data-category='${categorytype}'
                             data-bs-toggle="tooltip"
                             data-bs-placement="top"
-                            title="Click here to View Pdf">
+                            title="Click here to view Pdf">
                         <i class="bi bi-pencil-square"></i>
                     </button>
                 </div>`;
@@ -256,7 +256,7 @@ function GetApplicationList(status, endpoint) {
                             data-category='${categorytype}'
                             data-bs-toggle="tooltip"
                             data-bs-placement="top"
-                            title="Click here to View Pdf">
+                            title="Click here to view Pdf">
                         <i class="bi bi-pencil-square"></i>
                     </button>
                 </div>`;
@@ -305,7 +305,7 @@ function GetApplicationList(status, endpoint) {
     }
 
     $('#tblApplications').DataTable({
-        width:"100%",
+        width: "100%",
         processing: true,
         serverSide: true,
         filter: true,
@@ -421,12 +421,12 @@ function fetchApplicationDetails(applicationId, endpoint) {
         data: { applicationId: applicationId },
         dataType: 'json',
         headers: {
-            "RequestVerificationToken":  $('input[name="__RequestVerificationToken"]').val()
+            "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
         },
         success: function (response) {
             if (response.success) {
                 currentApplicationData = response.data;
-                
+
                 updatePdfViewerInfo(response.data);
             } else {
                 console.error('Failed to fetch application details:', response.message);
@@ -451,8 +451,7 @@ async function GetTokenvalidatepersid2fa(IcNo, applnId, type) {
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                //body: JSON.stringify({ "inputPersID": IcNo })  
-                body: JSON.stringify({ "inputPersID": "9a4beb14b87de35d6bba98e2b16ad4eb341d52bda2bb3b7eadb064baf676cbd3" })
+                body: JSON.stringify({ "inputPersID": IcNo })
             }
         );
 
@@ -464,14 +463,14 @@ async function GetTokenvalidatepersid2fa(IcNo, applnId, type) {
         if (validationResult === true) {
             let url = '';
 
-            if (type === 'Loan')           // ✅ use 'type' param, not global
+            if (type === 'Loan')
                 url = "/OnlineApplication/MergePdf";
             else if (type === 'Maturity')
                 url = "/Claim/MergePdf";
             else
                 throw new Error(`Unknown type: ${type}`);
 
-            await mergePdf(applnId, false, true, url, type);  // ✅ pass 'type'
+            await mergePdf(applnId, false, true, url, type);
 
         } else {
             hideLoader();
@@ -491,54 +490,6 @@ async function GetTokenvalidatepersid2fa(IcNo, applnId, type) {
             icon: "error"
         });
     }
-}
-function DataSignDigitaly(applicationId, endpoint, userType) {
-    return $.ajax({
-        url: endpoint,
-        type: "POST",
-        data: { applicationId },
-        headers: {
-            "RequestVerificationToken":
-                $('input[name="__RequestVerificationToken"]').val()
-        }
-    }).then(function (data) {
-
-        if (!data)
-            throw new Error("No XML data received");
-
-        return GetTokenSignXml(data, userType, applicationId);
-    });
-}
-function GetTokenSignXml(xml, userType, applicationId) {
-
-    let URL = '';
-
-    if (userType === "Loan")
-        URL = "/ApplicationRequest/SaveXML";
-    else if (userType === "Maturity")
-        URL = "/ApplicationRequest/SaveClaimXML";
-
-    return SignXmlSendTOdatabase(xml, URL, userType);
-}
-async function SignXmlSendTOdatabase(xmlString, endpoint, userType) {
-    const applnId = document.getElementById('spnapplicationId').innerHTML;
-    const remarks = document.getElementById('txtRemark').value;
-    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
-
-    const response = await fetch(endpoint, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/x-www-form-urlencoded",
-            "RequestVerificationToken": token
-        },
-        body: new URLSearchParams({
-            applId: applnId,
-            xmlResString: xmlString,
-            remarks: remarks
-        })
-    });
-
-    if (!response.ok) throw new Error(`SignXml HTTP error: ${response.status}`);
 }
 
 async function mergePdf(applicationId, isRejected, isApproved, endpoint, category) {
@@ -588,8 +539,8 @@ async function mergePdf(applicationId, isRejected, isApproved, endpoint, categor
 async function DigitalSignByAPI(applicationId, type) {
 
     try {
-
-        const tprint = await GetThumbprint();
+        const fetchThumbprintUrl = 'https://dgisapp.army.mil:55102/Temporary_Listen_Addresses/FetchUniqueTokenDetails';
+        const tprint = await GetThumbprint(fetchThumbprintUrl);
 
         if (!tprint || tprint.length < 2)
             throw new Error("Invalid thumbprint");
@@ -606,7 +557,18 @@ async function DigitalSignByAPI(applicationId, type) {
 
             return;
         }
+        const fetchOcspcrlUrl = 'https://dgisapp.army.mil:55102/Temporary_Listen_Addresses/FetchTokenOCSPDetails';
 
+        let isOcspValid = await FetchTokenOCSPCrlDetails(tprint, fetchOcspcrlUrl);
+        if (isOcspValid === false) {
+            hideLoader();
+            Swal.fire({
+                title: "Certificate Revoked",
+                text: "Your Certificate has been revoked",
+                icon: "error"
+            });;
+            return;
+        }
         let URL = '';
 
         if (type === "Loan")
@@ -633,9 +595,25 @@ async function DigitalSignByAPI(applicationId, type) {
         });
     }
 }
-function GetThumbprint() {
+
+function FetchTokenOCSPCrlDetails(tprint, fetchOcspcrlUrl) {
     return $.ajax({
-        url: 'https://dgisapp.army.mil:55102/Temporary_Listen_Addresses/FetchUniqueTokenDetails',
+        url: fetchOcspcrlUrl,
+        type: 'GET',
+        data: {ThumbPrint: tprint[0] }
+    }).then(function (response) {
+        if (response[0].OCSPCheck == true) {
+            return true;
+        }
+        return false;
+    }).catch(function (error) {
+        return false;
+    });
+}
+
+function GetThumbprint(fetchThumbprintUrl) {
+    return $.ajax({
+        url: fetchThumbprintUrl,
         type: 'GET'
     }).then(function (response) {
         if (response && response.length > 0 && response[0].Thumbprint) {
@@ -644,7 +622,6 @@ function GetThumbprint() {
             throw new Error('Thumbprint not found in response');
         }
     }).catch(function (error) {
-        // Log it, hide the loader, but then re-throw it!
         hideLoader();
         console.error('Error fetching thumbprint:', error);
         throw error;
@@ -675,14 +652,15 @@ function getPdfFilePath(applicationId, thumbprint, endpoint, type) {
         );
     });
 }
+
 async function sendPDFToServer(filepath, thumbprint, type, applicationId) {
 
     const baseUrl = window.location.origin;
     const fullPath =
         `${stripTrailingSlashes(baseUrl)}/${stripLeadingSlashes(filepath)}`;
-
+    const byteDigitalUrl = 'https://dgisapp.army.mil:55102/Temporary_Listen_Addresses/ByteDigitalSignAsync';
     return $.ajax({
-        url: 'https://dgisapp.army.mil:55102/Temporary_Listen_Addresses/ByteDigitalSignAsync',
+        url: byteDigitalUrl,
         type: 'POST',
         contentType: 'application/json',
         dataType: 'json',
@@ -749,6 +727,25 @@ async function sendPDFToServer(filepath, thumbprint, type, applicationId) {
             "/ApplicationRequest/UserApplicationList";
     });
 }
+
+function DataSignDigitaly(applicationId, endpoint, userType) {
+    return $.ajax({
+        url: endpoint,
+        type: "POST",
+        data: { applicationId },
+        headers: {
+            "RequestVerificationToken":
+                $('input[name="__RequestVerificationToken"]').val()
+        }
+    }).then(function (data) {
+
+        if (!data)
+            throw new Error("No XML data received");
+
+        return GetTokenSignXml(data, userType, applicationId);
+    });
+}
+
 function SaveSignedPdf(base64String, fn, endpoint) {
 
     return $.ajax({
@@ -764,6 +761,39 @@ function SaveSignedPdf(base64String, fn, endpoint) {
                 $('input[name="__RequestVerificationToken"]').val()
         }
     });
+}
+
+function GetTokenSignXml(xml, userType, applicationId) {
+
+    let URL = '';
+
+    if (userType === "Loan")
+        URL = "/ApplicationRequest/SaveXML";
+    else if (userType === "Maturity")
+        URL = "/ApplicationRequest/SaveClaimXML";
+
+    return SignXmlSendTOdatabase(xml, URL, userType);
+}
+
+async function SignXmlSendTOdatabase(xmlString, endpoint, userType) {
+    const applnId = document.getElementById('spnapplicationId').innerHTML;
+    const remarks = document.getElementById('txtRemark').value;
+    const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+
+    const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+            "RequestVerificationToken": token
+        },
+        body: new URLSearchParams({
+            applId: applnId,
+            xmlResString: xmlString,
+            remarks: remarks
+        })
+    });
+
+    if (!response.ok) throw new Error(`SignXml HTTP error: ${response.status}`);
 }
 
 //-----------Digital Sign Code Ends-----------------------------
@@ -813,11 +843,11 @@ function addBlurEffect() {
     const $modal1 = $('#ViewPdf');
     const $modal2 = $('#ApplicationAction');
     const $modal3 = $('#ApplicantHistoryModal');
-    
+
     $modal2.on('show.bs.modal', function () {
         $modal1.find('.modal-content').addClass('modal-blur');
     });
-    
+
     $modal2.on('hidden.bs.modal', function () {
         $modal1.find('.modal-content').removeClass('modal-blur');
     });
@@ -848,7 +878,7 @@ function fetchApplicantData(armyNo) {
                 $('#applicantName').text(applicantData.name || 'N/A');
                 $('#applicantArmyNo').text(applicantData.armyNo || 'N/A');
                 populateHistoryTable(response.data);
-               
+
             } else {
                 console.error('Failed to fetch applicant history:', response.message);
             }

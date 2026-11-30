@@ -10,7 +10,7 @@
     string applicantCategory = Model?.applicantCategory ?? TempData["applicantcategoryNew"] as string ?? "Officer";
     string loanTypeText = "";
     int applicationid = TempData["RedirectapplicationId"] != null ? (int)TempData["RedirectapplicationId"] : 0;
-    if(loanType == "1")
+    if (loanType == "1")
     {
         loanTypeText = "House Loan (HBA)";
     }
@@ -24,9 +24,8 @@
     }
 }
 <link href="~/css/onlineapplication.css" rel="stylesheet" />
+<link href="~/css/onlineapplication-wizard.css" rel="stylesheet" />
 <script src="~/js/crypto-js.min.js"></script>
-
-@*@Html.ValidationSummary(true, "", new { @class = "text-danger" })*@
 
 @if (!ViewData.ModelState.IsValid)
 {
@@ -49,18 +48,21 @@
 
     <div class="pagetitletwo position-relative text-center mb-3">
         <h1>Application Form <span id="loanTypeSpan">@loanTypeText</span></h1>
-        <button class="btn btn-secondary position-absolute end-0 top-50 translate-middle-y mt-minus-29 " id="toggleAll">Expand All</button>
     </div>
 
-    
+
+    <div class="application-wizard-header">
+        <div id="wizardProgress" class="wizard-progress" aria-label="Application progress"></div>
+    </div>
+
     <div class="accordion" id="formAccordion">
         <form id="myForm" novalidate class="needs-validation mb-8" name="myForm" method="post" action="/OnlineApplication/OnlineApplication" enctype="multipart/form-data">
-        @Html.AntiForgeryToken()
+            @Html.AntiForgeryToken()
             <!-- Personal Info -->
             <span id="spanhdns" class="d-none">@ViewBag.hiddenSalt</span>
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingOne">
-                    <button class="accordion-button fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#personalInfo" aria-expanded="true">
+                    <button class="accordion-button fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#personalInfo" aria-expanded="true">
                         <span class="w-100 text-center text-decoration-underline"><strong>Personal Details </strong></span>
                     </button>
                 </h2>
@@ -71,14 +73,14 @@
                                 <div class="row">
                                     <div class="col-4 col-md-4">
                                         <div class="input-group mb-2">
-                                                <span class="input-group-text">👮</span>
-                                                <select class="select form-select " data-mdb-filter="true" id="armyPrefix" name="CommonData.ArmyPrefix" required data-army-prefix="@if (Model.CommonData != null)
+                                            <span class="input-group-text">👮</span>
+                                            <select class="select form-select " data-mdb-filter="true" id="armyPrefix" name="CommonData.ArmyPrefix" required data-army-prefix="@if (Model.CommonData != null)
                                                     {
-                                                        @Model.CommonData.ArmyPrefix
-                                                        ;
+                                                            @Model.CommonData.ArmyPrefix
+                                                            ;
                                                     }">
-                                                    </select>
-                                                <label class="form-label select-label " for="armyPrefix">Prefix</label>                                           
+                                            </select>
+                                            <label class="form-label select-label " for="armyPrefix">Prefix</label>
                                         </div>
                                         @Html.ValidationMessageFor(m => m.CommonData.ArmyPrefix, "", new { @class = "text-danger" })
 
@@ -106,23 +108,24 @@
                                     </div>
                                 </div>
                             </div>
-                                @if(applicantCategory != "3")
-                                {
+                            @if (applicantCategory != "3")
+                            {
                                 <div class="col-12 col-sm-6">
                                     <div class="row">
                                         <div class="col-4 col-md-4">
                                             <div class="input-group mb-2">
                                                 <span class="input-group-text">👮</span>
-                                                
+
                                                 <select class="select form-select" id="oldArmyPrefix" data-mdb-filter="true" name="CommonData.OldArmyPrefix" required data-oldarmy-prefix="@if (Model.CommonData != null)
-                                                    {
-                                                        @Model.CommonData.OldArmyPrefix
-                                                        ;
-                                                    }">
+                                                        {
+                                                                @Model.CommonData.OldArmyPrefix
+                                                                ;
+                                                        }
+    ">
                                                 </select>
                                                 <label class="form-label select-label " for="oldArmyPrefix">Prefix</label>
                                                 @Html.ValidationMessageFor(m => m.CommonData.OldArmyPrefix, "", new { @class = "text-danger" })
-                                                
+
                                             </div>
                                         </div>
                                         <div class="col-4 col-md-4">
@@ -148,21 +151,21 @@
                                         </div>
                                     </div>
                                 </div>
-                                }
-                                
+                            }
+
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">👮</span>
+                                    <span class="input-group-text">👮</span>
                                     @* <div class="col-md-10 col-sm-11 col-11"> *@
-                                        <select class="select form-select" id="ddlrank" name="CommonData.DdlRank" data-mdb-filter="true" required data-rank-prefix="@if (Model.CommonData != null)
+                                    <select class="select form-select" id="ddlrank" name="CommonData.DdlRank" data-mdb-filter="true" required data-rank-prefix="@if (Model.CommonData != null)
                                         {
-                                            @Model.CommonData.DdlRank
-                                            ;
-                                        }">
-
-                                        </select>
-                                        <label class="form-label select-label " for="ddlrank">Rank & Trade</label>
-                                        @Html.ValidationMessageFor(m => m.CommonData.DdlRank, "", new { @class = "text-danger" })
+                                                @Model.CommonData.DdlRank
+                                                ;
+                                        }
+">
+                                    </select>
+                                    <label class="form-label select-label " for="ddlrank">Rank & Trade</label>
+                                    @Html.ValidationMessageFor(m => m.CommonData.DdlRank, "", new { @class = "text-danger" })
                                     @* </div> *@
                                 </div>
                             </div>
@@ -173,23 +176,24 @@
                                     <div class="form-outline" data-mdb-input-init>
                                         <input type="text" id="txtApplicantName" name="CommonData.ApplicantName" class="form-control" required maxlength="20" value="@Model.CommonData?.ApplicantName" />
                                         <label class="form-label" for="armyNumber">Applicant Name</label>
-                                        
+
                                     </div>
                                 </div>
                                 @Html.ValidationMessageFor(m => m.CommonData.ApplicantName, "", new { @class = "text-danger" })
                             </div>
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">💼</span>
+                                    <span class="input-group-text">💼</span>
                                     @* <div class="col-md-10 col-sm-11 col-11"> *@
-                                        <select class="form-select select js-setregcorp" id="regtCorps" aria-label="Regt/Corps" data-mdb-filter="true" name="CommonData.RegtCorps" required data-regt-prefix="@if (Model.CommonData != null)
+                                    <select class="form-select select js-setregcorp" id="regtCorps" aria-label="Regt/Corps" data-mdb-filter="true" name="CommonData.RegtCorps" required data-regt-prefix="@if (Model.CommonData != null)
                                         {
-                                            @Model.CommonData.RegtCorps
-                                            ;
-                                        }">
-                                        </select>
-                                        <label class="form-label select-label" for="regtCorps">Regt/Corps</label>
-                                        @Html.ValidationMessageFor(m => m.CommonData.RegtCorps, "", new { @class = "text-danger" })
+                                                @Model.CommonData.RegtCorps
+                                                ;
+                                        }
+">
+                                    </select>
+                                    <label class="form-label select-label" for="regtCorps">Regt/Corps</label>
+                                    @Html.ValidationMessageFor(m => m.CommonData.RegtCorps, "", new { @class = "text-danger" })
                                     @* </div> *@
                                 </div>
                             </div>
@@ -210,7 +214,7 @@
                                     <span class="input-group-text">📅</span>
                                     <div class="form-outline" data-mdb-input-init>
                                         <input type="text" class="form-control DocPicker js-format-date js-doc-change" id="dateOfCommission" aria-label="Date of Commission" name="CommonData.DateOfCommission"
-                                               required value="@Model.CommonData?.DateOfCommission?.ToString("dd-MM-yyyy")"  placeholder="dd/mm/yyyy" autocomplete="off">
+                                               required value="@Model.CommonData?.DateOfCommission?.ToString("dd-MM-yyyy")" placeholder="dd/mm/yyyy" autocomplete="off">
                                         <label class="form-label select-label " for="dateOfCommission">DOC/DOE</label>
                                     </div>
                                 </div>
@@ -220,22 +224,22 @@
 
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">👮</span>
+                                    <span class="input-group-text">👮</span>
                                     @* <div class="col-md-10 col-sm-11 col-11"> *@
-                                        @Html.DropDownListFor(m => m.CommonData.ExtnOfService,
-                                                 new SelectList(new[] {
-                                        new { Value = "", Text = "Select one" },
-                                        new { Value = "Yes", Text = "Yes" },
-                                        new { Value = "No", Text = "No" }
-                                        }, "Value", "Text"),
-                                                 new
-                                                 {
-                                                     @class = "select form-select",
-                                                     id = "ExtnOfService",                 
-                                                     disabled = true // this is the preferred way
-                                                 })
+                                    @Html.DropDownListFor(m => m.CommonData.ExtnOfService,
+                                    new SelectList(new[] {
+                                                                        new { Value = "", Text = "Select one" },
+                                                                        new { Value = "Yes", Text = "Yes" },
+                                                                        new { Value = "No", Text = "No" }
+                                                                        }, "Value", "Text"),
+                                                                        new
+                                                                        {
+                                                                            @class = "select form-select",
+                                                                            id = "ExtnOfService",
+                                                                            disabled = true // this is the preferred way
+                                                                        })
 
-                                        <label class="form-label select-label " for="ExtnOfService">Extn of Service in Present Rank</label>
+                                    <label class="form-label select-label " for="ExtnOfService">Extn of Service in Present Rank</label>
                                     @* </div> *@
                                 </div>
                             </div>
@@ -244,8 +248,8 @@
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">📅</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" class="form-control DopPicker js-format-date" id="dateOfPromotion" aria-label="Date of Promotion" name="CommonData.DateOfPromotion" value="@Model.CommonData?.DateOfPromotion?.ToString("yyyy-MM-dd")" disabled"
-                                              placeholder="dd/mm/yyyy" autocomplete="off">
+                                        <input type="text" class="form-control DopPicker js-format-date" id="dateOfPromotion" aria-label="Date of Promotion" name="CommonData.DateOfPromotion" value="@Model.CommonData?.DateOfPromotion?.ToString("yyyy-MM-dd")" disabled
+                                               placeholder="dd/mm/yyyy" autocomplete="off">
                                         <label class="form-label select-label " for="dateOfPromotion">Date of Prom(Sub Maj Only)</label>
                                     </div>
                                 </div>
@@ -266,7 +270,7 @@
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">🆔</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" id="aadharCardNo" name="CommonData.AadharCardNo" class="form-control"  value="@Model.CommonData?.AadharCardNo"  maxlength="14" required />
+                                        <input type="text" id="aadharCardNo" name="CommonData.AadharCardNo" class="form-control" value="@Model.CommonData?.AadharCardNo" maxlength="14" required />
                                         <label class="form-label select-label " for="aadharCardNo">Aadhar Card No</label>
                                     </div>
                                 </div>
@@ -295,7 +299,7 @@
                                 @Html.ValidationMessageFor(m => m.CommonData.MobileNo, "", new { @class = "text-danger" })
                             </div>
 
-                            <div class="col-12 col-sm-6 col-md-3">
+                            <div class="col-12 col-sm-6 col-md-2">
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">📧</span>
                                     <div class="form-outline" data-mdb-input-init>
@@ -354,14 +358,14 @@
             <!--Regt/Unit Details-->
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingTwo">
-                    <button class="accordion-button collapsed fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#regt_Unit" aria-expanded="false">
+                    <button class="accordion-button collapsed fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#regt_Unit" aria-expanded="false">
                         <span class="w-100 text-center text-decoration-underline"><strong>Regt/Unit Details</strong></span>
                     </button>
                 </h2>
                 <div id="regt_Unit" class="accordion-collapse collapse">
                     <div class="accordion-body">
                         <div class="row g-3">
-                            
+
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">💼</span>
@@ -385,9 +389,9 @@
 
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">🪖</span>
+                                    <span class="input-group-text">🪖</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        @Html.EditorFor(m => m.CommonData.ParentUnit, new { htmlAttributes = new { @class = "form-control form-control-Alphabets d-none", @required = "required",  @dirName = "ParentUnit's name", @data_val = "true" } })
+                                        @Html.EditorFor(m => m.CommonData.ParentUnit, new { htmlAttributes = new { @class = "form-control form-control-Alphabets d-none", @required = "required", @dirName = "ParentUnit's name", @data_val = "true" } })
                                         @Html.ValidationMessageFor(m => m.CommonData.ParentUnit, "", new { @class = "text-danger" })
                                         <span id="ParentUnitId" class="d-none">@Model.CommonData?.ParentUnit</span>
                                         <input type="text" class="form-control" id="ParenttxtUnit" placeholder="Search Parent Unit..." />
@@ -400,7 +404,7 @@
 
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">🪖</span>
+                                    <span class="input-group-text">🪖</span>
                                     <div class="form-outline" data-mdb-input-init>
                                         @Html.EditorFor(model => model.CommonData.PresentUnit, new { htmlAttributes = new { @class = "form-control form-control-Alphabets d-none", @required = "required", @dirName = "PresentUnit's name" } })
                                         @Html.ValidationMessageFor(model => model.CommonData.PresentUnit, "", new { @class = "text-danger" })
@@ -427,16 +431,17 @@
                             </div>
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">📮</span>
+                                    <span class="input-group-text">📮</span>
                                     @* <div class="col-md-10 col-sm-11 col-11"> *@
-                                        <select class="form-select select" id="armyPostOffice" name="CommonData.ArmyPostOffice" data-mdb-filter="true" aria-label="armyPostOffice" required data-armypost-prefix="@if (Model.CommonData != null)
-                                        {
-                                            @Model.CommonData.ArmyPostOffice
-                                            ;
-                                        }">
-                                        </select>
-                                        <label class="form-label select-label ">Army Post Office</label>
-                                        @Html.ValidationMessageFor(m => m.CommonData.ArmyPostOffice, "", new { @class = "text-danger" })
+                                    <select class="form-select select" id="armyPostOffice" name="CommonData.ArmyPostOffice" data-mdb-filter="true" aria-label="armyPostOffice" required data-armypost-prefix="@if (Model.CommonData != null)
+                                                                                {
+                                                @Model.CommonData.ArmyPostOffice
+                                                ;
+                                        }
+">
+                                    </select>
+                                    <label class="form-label select-label ">Army Post Office</label>
+                                    @Html.ValidationMessageFor(m => m.CommonData.ArmyPostOffice, "", new { @class = "text-danger" })
                                     @* </div> *@
                                 </div>
                             </div>
@@ -468,7 +473,7 @@
             <!-- Address -->
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingTwo">
-                    <button class="accordion-button collapsed fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#address" aria-expanded="false">
+                    <button class="accordion-button collapsed fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#address" aria-expanded="false">
 
                         <span class="w-100 text-center text-decoration-underline"><strong>Home Address</strong></span>
                     </button>
@@ -501,17 +506,17 @@
                             <!-- State dropdown -->
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">🗺️</span>
+                                    <span class="input-group-text">🗺️</span>
                                     @* <div class="col-md-10 col-sm-11 col-11"> *@
-                                        <select class="select form-select"
-                                                data-mdb-filter="true"
-                                                id="stateDropdown"
-                                                name="AddressDetails.State"
-                                                required
-                                                data-state-prefix="@Model.AddressDetails?.State">
-                                        </select>
-                                        <label class="form-label select-label" for="stateDropdown">State</label>
-                                        @Html.ValidationMessageFor(m => m.AddressDetails.State, "", new { @class = "text-danger" })
+                                    <select class="select form-select"
+                                            data-mdb-filter="true"
+                                            id="stateDropdown"
+                                            name="AddressDetails.State"
+                                            required
+                                            data-state-prefix="@Model.AddressDetails?.State">
+                                    </select>
+                                    <label class="form-label select-label" for="stateDropdown">State</label>
+                                    @Html.ValidationMessageFor(m => m.AddressDetails.State, "", new { @class = "text-danger" })
                                     @* </div> *@
                                 </div>
                             </div>
@@ -519,17 +524,17 @@
                             <!-- District dropdown -->
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">🗺️</span>
+                                    <span class="input-group-text">🗺️</span>
                                     @* <div class="col-md-10 col-sm-11 col-11"> *@
-                                        <select class="select form-select"
-                                                data-mdb-filter="true"
-                                                id="districtDropdown"
-                                                name="AddressDetails.Distt"
-                                                required
-                                                data-district-prefix="@Model.AddressDetails?.Distt">
-                                        </select>
-                                        <label class="form-label select-label" for="districtDropdown">District</label>
-                                        @Html.ValidationMessageFor(m => m.AddressDetails.Distt, "", new { @class = "text-danger" })
+                                    <select class="select form-select"
+                                            data-mdb-filter="true"
+                                            id="districtDropdown"
+                                            name="AddressDetails.Distt"
+                                            required
+                                            data-district-prefix="@Model.AddressDetails?.Distt">
+                                    </select>
+                                    <label class="form-label select-label" for="districtDropdown">District</label>
+                                    @Html.ValidationMessageFor(m => m.AddressDetails.Distt, "", new { @class = "text-danger" })
                                     @* </div> *@
                                 </div>
                             </div>
@@ -553,7 +558,7 @@
             <!-- Salary Account Details -->
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingTwo">
-                    <button class="accordion-button collapsed fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#salaryAcctDetails" aria-expanded="false">
+                    <button class="accordion-button collapsed fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#salaryAcctDetails" aria-expanded="false">
 
                         <span class="w-100 text-center text-decoration-underline"><strong>Salary Account Details</strong></span>
                     </button>
@@ -565,7 +570,7 @@
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">🏧</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="password" id="salaryAcctNo" name="AccountDetails.SalaryAcctNo" class="form-control" minlength="10" maxlength="17" value="@Model.AccountDetails?.SalaryAcctNo" required autocomplete="off"/>
+                                        <input type="password" id="salaryAcctNo" name="AccountDetails.SalaryAcctNo" class="form-control" minlength="10" maxlength="17" value="@Model.AccountDetails?.SalaryAcctNo" required autocomplete="off" />
                                         <label class="form-label select-label ">Applicant's Salary Acct No</label>
                                     </div>
                                 </div>
@@ -576,7 +581,7 @@
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">🏧</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" id="confirmSalaryAcctNo" name="AccountDetails.ConfirmSalaryAcctNo" class="form-control"  maxlength="17"   value="@Model.AccountDetails?.ConfirmSalaryAcctNo" required />
+                                        <input type="text" id="confirmSalaryAcctNo" name="AccountDetails.ConfirmSalaryAcctNo" class="form-control" maxlength="17" value="@Model.AccountDetails?.ConfirmSalaryAcctNo" required />
                                         <label class="form-label select-label ">Re-Enter Salary Acct No</label>
                                     </div>
                                 </div>
@@ -595,12 +600,12 @@
 
                             <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                 <div class="input-group mb-2">
-                                        <span class="input-group-text">🏦</span>
+                                    <span class="input-group-text">🏦</span>
                                     @* <div class="col-md-10 col-sm-11 col-11"> *@
                                     <select class="select form-select" id="BankId" name="AccountDetails.BankId" data-mdb-filter="true" required data-bank-id="@Model.AccountDetails?.BankId">
-                                        </select>
-                                        <label class="form-label select-label" for="BankId">Bank Name</label>
-                                        @Html.ValidationMessageFor(m => m.AccountDetails.BankId, "", new { @class = "text-danger" })
+                                    </select>
+                                    <label class="form-label select-label" for="BankId">Bank Name</label>
+                                    @Html.ValidationMessageFor(m => m.AccountDetails.BankId, "", new { @class = "text-danger" })
                                     @* </div> *@
                                 </div>
                             </div>
@@ -623,7 +628,7 @@
             <!-- Salary Details -->
             <div class="accordion-item">
                 <h2 class="accordion-header" id="headingTwo">
-                    <button class="accordion-button collapsed fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#salaryDetails" aria-expanded="false">
+                    <button class="accordion-button collapsed fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#salaryDetails" aria-expanded="false">
 
                         <span class="w-100 text-center text-decoration-underline"><strong>Salary Details</strong></span>
                     </button>
@@ -635,7 +640,7 @@
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">🗓️</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" class="form-control Payslippicker js-format-date" id="monthlyPaySlip" aria-label="Monthly Pay Slip" name="CommonData.MonthlyPaySlip" value="@Model.CommonData?.MonthlyPaySlip?.ToString("yyyy-MM-dd")"  placeholder="dd/mm/yyyy" autocomplete="off" required>
+                                        <input type="text" class="form-control Payslippicker js-format-date" id="monthlyPaySlip" aria-label="Monthly Pay Slip" name="CommonData.MonthlyPaySlip" value="@Model.CommonData?.MonthlyPaySlip?.ToString("yyyy-MM-dd")" placeholder="dd/mm/yyyy" autocomplete="off" required>
                                         <label class="form-label select-label ">Monthly Pay Slip</label>
                                     </div>
                                 </div>
@@ -647,7 +652,7 @@
                                 <h3 class="fw-bold text-success"><u>Credit</u></h3>
                             </div>
                             <div class="col-12 col-sm-6 col-md-4 fw-bold text-center">
-                                <h3 class="fw-bold text-danger" ><u>Debit</u></h3>
+                                <h3 class="fw-bold text-success"><u>Debit</u></h3>
                             </div>
                         </div>
                         <div class="row g-3">
@@ -656,7 +661,7 @@
                                     <span class="input-group-text">💸</span>
                                     <div class="form-outline" data-mdb-input-init>
                                         <input type="text" id="basicPay" name="CommonData.BasicPay" class="form-control js-inputtext js-textchange" maxlength="9" required value="@Model.CommonData?.BasicPay" />
-                                        <label class="form-label select-label ">Basic Pay<span class="text-danger" >*</span></label>
+                                        <label class="form-label select-label ">Basic Pay<span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                                 @Html.ValidationMessageFor(m => m.CommonData.BasicPay, "", new { @class = "text-danger" })
@@ -666,7 +671,7 @@
                                     <span class="input-group-text">💸</span>
                                     <div class="form-outline" data-mdb-input-init>
                                         <input type="text" id="dsop_afpp" name="CommonData.dsop_afpp" class="form-control js-inputtext js-textchange" maxlength="9" required value="@Model.CommonData?.dsop_afpp" />
-                                        <label class="form-label select-label ">DSOP/AFPP Subs<span class="text-danger" >*</span></label>
+                                        <label class="form-label select-label ">DSOP/AFPP Subs<span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                                 @Html.ValidationMessageFor(m => m.CommonData.dsop_afpp, "", new { @class = "text-danger" })
@@ -687,7 +692,7 @@
                                     <span class="input-group-text">💸</span>
                                     <div class="form-outline" data-mdb-input-init>
                                         <input type="text" id="agif_Subs" name="CommonData.agif_Subs" class="form-control js-inputtext js-textchange" maxlength="9" required value="@Model.CommonData?.agif_Subs" />
-                                        <label class="form-label select-label ">AGIF Subs<span class="text-danger" >*</span></label>
+                                        <label class="form-label select-label ">AGIF Subs<span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                                 @Html.ValidationMessageFor(m => m.CommonData.agif_Subs, "", new { @class = "text-danger" })
@@ -699,7 +704,7 @@
                                     <span class="input-group-text">💸</span>
                                     <div class="form-outline" data-mdb-input-init>
                                         <input type="text" id="msp" name="CommonData.Msp" class="form-control js-inputtext js-textchange" maxlength="9" required value="@Model.CommonData?.Msp" />
-                                        <label class="form-label select-label ">MSP<span class="text-danger" >*</span></label>
+                                        <label class="form-label select-label ">MSP<span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                                 @Html.ValidationMessageFor(m => m.CommonData.Msp, "", new { @class = "text-danger" })
@@ -768,7 +773,7 @@
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">💸</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" id="misc_Deduction" name="CommonData.misc_Deduction" class="form-control js-inputtext" maxlength="9"  value="@Model.CommonData?.misc_Deduction" />
+                                        <input type="text" id="misc_Deduction" name="CommonData.misc_Deduction" class="form-control js-inputtext" maxlength="9" value="@Model.CommonData?.misc_Deduction" />
                                         <label class="form-label select-label ">MISC Deduction(Regular Nature)</label>
                                     </div>
                                 </div>
@@ -779,8 +784,8 @@
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">💸</span>
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" id="da" name="CommonData.Da" class="form-control js-inputtext js-textchange" maxlength="9"  required value="@Model.CommonData?.Da" />
-                                        <label class="form-label select-label ">DA<span class="text-danger" >*</span></label>
+                                        <input type="text" id="da" name="CommonData.Da" class="form-control js-inputtext js-textchange" maxlength="9" required value="@Model.CommonData?.Da" />
+                                        <label class="form-label select-label ">DA<span class="text-danger">*</span></label>
                                     </div>
                                 </div>
                                 @Html.ValidationMessageFor(m => m.CommonData.Da, "", new { @class = "text-danger" })
@@ -837,7 +842,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row g-3">
+                        <div class="row g-3 mt-0">
                             <div class="col-12 col-sm-6 col-md-4">
                                 <div class="input-group mb-2">
                                     <span class="input-group-text">💸</span>
@@ -875,7 +880,7 @@
                     <!-- HBA Application -->
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="headingTwo">
-                            <button class="accordion-button collapsed fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#propertyDetails" aria-expanded="false">
+                            <button class="accordion-button collapsed fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#propertyDetails" aria-expanded="false">
 
                                 <span class="w-100 text-center text-decoration-underline"><strong>Property and Loan Details</strong></span>
                             </button>
@@ -885,16 +890,17 @@
                                 <div class="row g-3">
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
-                                                <span class="input-group-text">👮</span>
-                                                <select class="form-select select" id="propertyType" aria-label="Property Type" name="HBAApplication.PropertyType" required data-propertytype-prefix="@if (Model.HBAApplication != null)
-                                                {
-                                                    @Model.HBAApplication.PropertyType
-                                                    ;
-                                                }">
-                                                </select>
-                                                <label class="form-label select-label ">Property Type</label>
-                                                @Html.ValidationMessageFor(m => m.HBAApplication.PropertyType, "", new { @class = "text-danger" })
-                                            
+                                            <span class="input-group-text">👮</span>
+                                            <select class="form-select select" id="propertyType" aria-label="Property Type" name="HBAApplication.PropertyType" required data-propertytype-prefix="@if (Model.HBAApplication != null)
+                                                        {
+                                                                @Model.HBAApplication.PropertyType
+                                                                ;
+                                                        }
+        ">
+                                            </select>
+                                            <label class="form-label select-label ">Property Type</label>
+                                            @Html.ValidationMessageFor(m => m.HBAApplication.PropertyType, "", new { @class = "text-danger" })
+
                                         </div>
 
                                     </div>
@@ -919,19 +925,16 @@
                                     </div>
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
-                                            <div class="col-md-1">
                                                 <span class="input-group-text">🔁</span>
-                                            </div>
-                                            <div class="col-md-10 col-sm-11 col-11">
                                                 <select class="form-select select" id="HBA_LoanFreq" aria-label="Frequency of Loan" name="HBAApplication.HBA_LoanFreq" required data-hbaloanfreq-prefix="@if (Model.HBAApplication != null)
-                                                {
-                                                    @Model.HBAApplication.HBA_LoanFreq
-                                                    ;
-                                                }">
+                                                        {
+                                                                @Model.HBAApplication.HBA_LoanFreq
+                                                                ;
+                                                        }
+        ">
                                                 </select>
                                                 <label class="form-label select-label " for="HBA_LoanFreq">Frequency of Loan</label>
                                                 @Html.ValidationMessageFor(m => m.HBAApplication.HBA_LoanFreq, "", new { @class = "text-danger" })
-                                            </div>
                                         </div>
                                     </div>
                                     <div class="col-12 col-sm-6 col-md-4">
@@ -944,7 +947,7 @@
                                         </div>
                                         @Html.ValidationMessageFor(m => m.HBAApplication.PropertyCost, "", new { @class = "text-danger" })
                                     </div>
-                                    
+
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">💵</span>
@@ -956,7 +959,7 @@
                                         @Html.ValidationMessageFor(m => m.HBAApplication.HBA_repayingCapacity, "", new { @class = "text-danger" })
                                     </div>
                                 </div>
-                                <div class="row g-3">
+                                <div class="row g-3 mt-0">
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">💵</span>
@@ -980,7 +983,7 @@
 
                                     </div>
                                 </div>
-                                <div class="row g-3">
+                                <div class="row g-3 mt-0">
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">💵</span>
@@ -1002,7 +1005,7 @@
                                         @Html.ValidationMessageFor(m => m.HBAApplication.HBA_EMI_Applied, "", new { @class = "text-danger" })
                                     </div>
                                 </div>
-                                <div class="row g-3">
+                                <div class="row g-3 mt-0">
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">💵</span>
@@ -1034,7 +1037,7 @@
                     <!-- CA Application -->
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="headingTwo">
-                            <button class="accordion-button collapsed fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#vehicleDetails" aria-expanded="false">
+                            <button class="accordion-button collapsed fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#vehicleDetails" aria-expanded="false">
 
                                 <span class="w-100 text-center text-decoration-underline"><strong>Vehicle Loan and Driving License Details</strong></span>
                             </button>
@@ -1054,19 +1057,21 @@
                                     </div>
                                     <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                         <select class="form-select select" data-mdb-filter="true" id="veh_Loan_Type" name="CarApplication.Veh_Loan_Type" aria-label="Vehicle Loan Type" required data-vehicletype-prefix="@if (Model.CarApplication != null)
-                                        {
-                                            @Model.CarApplication.Veh_Loan_Type
-                                            ;
-                                        }">
+                                                {
+                                                        @Model.CarApplication.Veh_Loan_Type
+                                                        ;
+                                                }
+        ">
                                         </select>
                                         <label class="form-label select-label ">Vehicle Loan Type</label>
                                     </div>
                                     <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                         <select class="form-select select" id="VehTypeId" name="CarApplication.VehTypeId" aria-label="Vehicle Type" required data-vehicletypeId-prefix="@if (Model.CarApplication != null)
-                                        {
-                                            @Model.CarApplication.VehTypeId
-                                            ;
-                                        }">
+                                                {
+                                                        @Model.CarApplication.VehTypeId
+                                                        ;
+                                                }
+        ">
                                         </select>
                                         <label class="form-label select-label ">Vehicle Type</label>
                                     </div>
@@ -1085,18 +1090,18 @@
                                             <span class="input-group-text">🚘</span>
                                             <div class="form-outline" data-mdb-input-init>
                                                 <input type="text" id="modelName" name="CarApplication.ModelName" class="form-control" maxlength="100" required value="@Model.CarApplication?.ModelName" />
-                                                <label class="form-label" for="modelName">Model Name</label>
-                                                <label class="form-label select-label ">Model Name</label>
+                                                <label class="form-label select-label" for="modelName">Model Name</label>
                                             </div>
                                         </div>
                                         @Html.ValidationMessageFor(m => m.CarApplication.ModelName, "", new { @class = "text-danger" })
                                     </div>
                                     <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
                                         <select class="form-select select" data-mdb-filter="true" id="CA_LoanFreq" name="CarApplication.CA_LoanFreq" aria-label="Frequency of Loan" required data-vehicleloanfreq-prefix="@if (Model.CarApplication != null)
-                                        {
-                                            @Model.CarApplication.CA_LoanFreq
-                                            ;
-                                        }">
+                                                {
+                                                        @Model.CarApplication.CA_LoanFreq
+                                                        ;
+                                                }
+        ">
                                         </select>
                                         <label class="form-label select-label ">Frequency of Loan</label>
                                         @Html.ValidationMessageFor(m => m.CarApplication.CA_LoanFreq, "", new { @class = "text-danger" })
@@ -1112,7 +1117,7 @@
                                         </div>
                                         @Html.ValidationMessageFor(m => m.CarApplication.VehicleCost, "", new { @class = "text-danger" })
                                     </div>
-                                    
+
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">💵</span>
@@ -1227,7 +1232,7 @@
                     <!-- PCA Application -->
                     <div class="accordion-item">
                         <h2 class="accordion-header" id="headingTwo">
-                            <button class="accordion-button collapsed fs-5 acc-btn h-50px"  type="button" data-bs-toggle="collapse" data-bs-target="#computerDetails" aria-expanded="false">
+                            <button class="accordion-button collapsed fs-5 acc-btn h-50px" type="button" data-bs-toggle="collapse" data-bs-target="#computerDetails" aria-expanded="false">
 
                                 <span class="w-100 text-center text-decoration-underline"><strong>Personal Computer and Loan Details</strong></span>
                             </button>
@@ -1252,10 +1257,11 @@
                                             </div>
                                             <div class="col-md-11">
                                                 <select class="form-select select" id="computer_Loan_Type" aria-label="Computer Loan Type" name="PCAApplication.computer_Loan_Type" required data-pcaloantype-prefix="@if (Model.PCAApplication != null)
-                                                {
-                                                    @Model.PCAApplication.computer_Loan_Type
-                                                    ;
-                                                }">
+                                                        {
+                                                                @Model.PCAApplication.computer_Loan_Type
+                                                                ;
+                                                        }
+        ">
                                                 </select>
                                                 <label class="form-label select-label" for="computer_Loan_Type">Computer Loan Type</label>
                                             </div>
@@ -1290,11 +1296,11 @@
                                             </div>
                                             <div class="col-md-11">
                                                 <select class="form-select select" id="PCA_LoanFreq" aria-label="Frequency of Loan" name="PCAApplication.PCA_LoanFreq" required data-pcaloanfreq-prefix="@if (Model.PCAApplication != null)
-                                                {
-                                                    @Model.PCAApplication.PCA_LoanFreq
-                                                    ;
-                                                }">
-                                                    ">
+                                                        {
+                                                                @Model.PCAApplication.PCA_LoanFreq
+                                                                ;
+                                                        }
+        ">
                                                 </select>
                                                 <label class="form-label select-label " for="PCA_LoanFreq">Frequency of Loan</label>
                                             </div>
@@ -1306,13 +1312,13 @@
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">🗺️</span>
                                             <div class="form-outline" data-mdb-input-init>
-                                                <input type="text" id="computerCost" name="PCAApplication.computerCost" class="form-control js-inputtext" maxlength="13"  required value="@Model.PCAApplication?.computerCost" />
+                                                <input type="text" id="computerCost" name="PCAApplication.computerCost" class="form-control js-inputtext" maxlength="13" required value="@Model.PCAApplication?.computerCost" />
                                                 <label class="form-label select-label " for="computerCost">Total Price of Computer</label>
                                             </div>
                                         </div>
                                         @Html.ValidationMessageFor(m => m.PCAApplication.computerCost, "", new { @class = "text-danger" })
                                     </div>
-                                    
+
                                     <div class="col-12 col-sm-6 col-md-4">
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">🗺️</span>
@@ -1347,7 +1353,7 @@
                                         <div class="input-group mb-2">
                                             <span class="input-group-text">🗺️</span>
                                             <div class="form-outline" data-mdb-input-init>
-                                                <input type="text" id="PCA_Amount_Applied_For_Loan" name="PCAApplication.PCA_Amount_Applied_For_Loan"  class="form-control" required value="@Model.PCAApplication?.PCA_Amount_Applied_For_Loan" />
+                                                <input type="text" id="PCA_Amount_Applied_For_Loan" name="PCAApplication.PCA_Amount_Applied_For_Loan" class="form-control" required value="@Model.PCAApplication?.PCA_Amount_Applied_For_Loan" />
                                                 <label class="form-label select-label " for="PCA_Amount_Applied_For_Loan">Amount Applied For Loan</label>
                                             </div>
                                         </div>
@@ -1394,11 +1400,26 @@
             }
 
             <input type="hidden" id="totalResidualMonth" name="totalResidualMonth" value="0" />
-            <div class="col-md-12">
-                <div class="mt-4 text-center">
-                    <button class="btn btn-primary" id="btn-save" type="submit">Next</button>
-                    <button type="button" class="btn btn-primary d-none" id="fillDemoDataBtn">Fill Demo Data</button>
 
+            <div class="wizard-navigation" id="wizardNavigation">
+                <button type="button" id="wizardPrevious" class="btn btn-outline-secondary wizard-nav-btn">
+                    <span aria-hidden="true">&#8592;</span> Previous
+                </button>
+
+                <div class="wizard-step-count" aria-live="polite">
+                    Step <span id="currentStepNumber">1</span> of <span id="totalStepNumber">1</span>
+                </div>
+
+                <div class="wizard-navigation-actions">
+                    <button type="button" id="wizardNext" class="btn btn-primary wizard-nav-btn">
+                        Next <span aria-hidden="true">&#8594;</span>
+                    </button>
+
+                    <button class="btn btn-success wizard-nav-btn d-none" id="btn-save" type="submit">
+                        Submit Application
+                    </button>
+
+                    <button type="button" class="btn btn-primary d-none" id="fillDemoDataBtn">Fill Demo Data</button>
                 </div>
             </div>
             <div class="col-md-12 mt-10px" id="msgerror">
@@ -1413,11 +1434,11 @@
                 <div class="dialog-box w-668">
                     <h3 class="text-center mb-3">Please Search Army No of your IO/superior countersigning auth</h3>
 
-                    <input type="text" id="unitSearchInput" class="form-control form-space fw-bold" placeholder="Enter Army Number..." autocomplete="off" maxlength="15"  />
+                    <input type="text" id="unitSearchInput" class="form-control form-space fw-bold" placeholder="Enter Army Number..." autocomplete="off" maxlength="15" />
                     <span class="text-danger" id="unitSearchMessage"></span>
                     <div class="d-flex justify-content-end mt-3">
-                        <button id="unitSearchCancelBtn" class="btn btn-secondary me-2 mt-10px" >Cancel</button>
-                        <button id="unitSearchConfirmBtn" class="btn btn-primary mt-10px" disabled >Confirm</button>
+                        <button id="unitSearchCancelBtn" class="btn btn-secondary me-2 mt-10px">Cancel</button>
+                        <button id="unitSearchConfirmBtn" class="btn btn-primary mt-10px" disabled>Confirm</button>
                     </div>
                 </div>
             </div>
@@ -1429,11 +1450,12 @@
 
 </div>
 
-<script src="~/devjs/Validation.js" ></script>
-<script src="~/devjs/onlineApplication.js" ></script>
-<script src="~/lib/inputmask/dist/inputmask.min.js" ></script>
+<script src="~/devjs/Validation.js"></script>
+<script src="~/devjs/onlineApplication.js"></script>
+<script src="~/lib/inputmask/dist/inputmask.min.js"></script>
 <script type="text/javascript" src="~/js/mdb/new-prism.js"></script>
 <script type="text/javascript" src="~/js/mdb/mdbsnippet.min.js"></script>
 <script type="text/javascript" src="~/js/mdb/mdb.min.js"></script>
+<script src="~/devjs/onlineapplicationWizard.js"></script>
 
 

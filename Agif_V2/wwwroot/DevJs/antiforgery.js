@@ -74,7 +74,6 @@
         if (typeof jQuery !== 'undefined') {
             $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
                 if (jqxhr.status === 400 && jqxhr.responseText === 'Invalid antiforgery token.') {
-                    console.error('Antiforgery token validation failed');
                     if (typeof showErrorMessage === 'function') {
                         showErrorMessage('Session expired. Please refresh the page.');
                     }

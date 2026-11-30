@@ -51,7 +51,7 @@ namespace DataAccessLayer.Repositories
                         select new DTOUserProfileResponse
                         {
                             DomainId = user.UserName,
-                            ProfileName = rank.RankName + " " + profile.Name,
+                            ProfileName = EF.Functions.Collate(rank.RankName, "SQL_Latin1_General_CP1_CI_AS") + " " + EF.Functions.Collate(profile.Name, "SQL_Latin1_General_CP1_CI_AS"),
                             AppointmentName = appt.AppointmentName,
                             ArmyNo = profile.ArmyNo,
                             EmailId = user.Email,
@@ -93,7 +93,7 @@ namespace DataAccessLayer.Repositories
                     MappingId = mapping.MappingId,
                     IsCOActive = mapping.IsActive,
                     ProfileId = profile.ProfileId,
-                    ProfileName = rank.RankName + " " + profile.Name,
+                    ProfileName =EF.Functions.Collate(rank.RankName,"SQL_Latin1_General_CP1_CI_AS") + " " +EF.Functions.Collate( profile.Name, "SQL_Latin1_General_CP1_CI_AS"),
                     AppointmentName = appt.AppointmentName,
                     ArmyNo = profile.ArmyNo,
                     EmailId = user.Email,
@@ -182,7 +182,7 @@ namespace DataAccessLayer.Repositories
             var approvedLog = new TrnApprovedLog
             {
                 AdminProfileId = userMapping.ProfileId,
-                IpAddress = ip,
+                IpAddressId = Convert.ToInt32(ip),
                 IsApproved = isActive,
                 UpdatedOn = DateTime.Now,
                 CoProfileId = coProfileId,

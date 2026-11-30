@@ -1,0 +1,519 @@
+﻿/* =========================================================
+   ONLINE APPLICATION - STEP WIZARD
+   Load this file AFTER onlineapplication.css
+   ========================================================= */
+
+:root {
+    --wizard-brown: #542d1d;
+    --wizard-brown-dark: #3f2015;
+    --wizard-bg: #f4f6f8;
+    --wizard-card: #ffffff;
+    --wizard-border: #d9dee5;
+    --wizard-muted: #6b7280;
+    --wizard-success: #198754;
+    --wizard-primary: #0d6efd;
+}
+
+body {
+    background: var(--wizard-bg);
+}
+
+.container-fluid.mt-2 {
+    padding-left: 18px;
+    padding-right: 18px;
+}
+
+/* Page title */
+.pagetitletwo {
+    margin-bottom: 12px !important;
+}
+
+    .pagetitletwo h1 {
+        margin-bottom: 0;
+    }
+
+#loanTypeSpan {
+    display: block;
+    margin-top: 6px;
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   PROGRESS STEPPER
+   ========================================================= */
+
+.application-wizard-header {
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 0 12px;
+}
+
+.wizard-progress {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    padding: 8px 4px 4px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.wizard-progress-item {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 115px;
+    max-width: 220px;
+    text-align: center;
+}
+
+    .wizard-progress-item:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        z-index: 0;
+        top: 18px;
+        left: calc(50% + 22px);
+        width: calc(100% - 44px);
+        height: 3px;
+        border-radius: 4px;
+        background: #d7dce2;
+    }
+
+.step-circle {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin: 0 auto;
+    border: 2px solid #c9cfd7;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.step-label {
+    display: block;
+    margin-top: 7px;
+    padding: 0 5px;
+    color: var(--wizard-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.wizard-progress-item.active .step-circle {
+    border-color: var(--wizard-brown);
+    background: var(--wizard-brown);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(84, 45, 29, 0.12);
+}
+
+.wizard-progress-item.active .step-label {
+    color: var(--wizard-brown);
+    font-weight: 700;
+}
+
+.wizard-progress-item.completed .step-circle {
+    border-color: var(--wizard-success);
+    background: var(--wizard-success);
+    color: #ffffff;
+}
+
+.wizard-progress-item.completed:not(:last-child)::after {
+    background: var(--wizard-success);
+}
+
+/* =========================================================
+   FORM / STEP CARD
+   ========================================================= */
+
+#formAccordion {
+    width: 100%;
+    background: transparent;
+}
+
+#myMaturityForm {
+    width: 100%;
+    margin: 0;
+}
+
+    /* Every direct accordion item becomes one wizard page. */
+    #myMaturityForm > .accordion-item {
+        display: none;
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+    }
+
+        #myMaturityForm > .accordion-item.wizard-active {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 270px);
+            overflow: hidden;
+            border: 1px solid var(--wizard-border);
+            border-radius: 12px;
+            background: var(--wizard-card);
+            box-shadow: 0 5px 22px rgba(31, 41, 55, 0.08);
+        }
+
+        /* Section title */
+        #myMaturityForm > .accordion-item > .accordion-header {
+            flex: 0 0 auto;
+            margin: 0;
+        }
+
+            #myMaturityForm > .accordion-item > .accordion-header .accordion-button {
+                min-height: 58px;
+                padding: 14px 22px;
+                justify-content: center;
+                border: 0;
+                border-radius: 0 !important;
+                background: linear-gradient(90deg, var(--wizard-brown-dark), var(--wizard-brown));
+                color: #ffffff;
+                box-shadow: none !important;
+                cursor: default;
+                pointer-events: none;
+                font-size: 20px !important;
+                font-weight: 700;
+            }
+
+                #myMaturityForm > .accordion-item > .accordion-header .accordion-button:not(.collapsed) {
+                    background: linear-gradient(90deg, var(--wizard-brown-dark), var(--wizard-brown));
+                    color: #ffffff;
+                }
+
+                #myMaturityForm > .accordion-item > .accordion-header .accordion-button::after {
+                    display: none;
+                }
+
+                #myMaturityForm > .accordion-item > .accordion-header .accordion-button span {
+                    text-decoration: none !important;
+                }
+
+        /* Bootstrap/MDB collapse is no longer responsible for step visibility. */
+        #myMaturityForm > .accordion-item.wizard-active > .accordion-collapse {
+            display: block !important;
+            height: auto !important;
+            visibility: visible !important;
+        }
+
+        #myMaturityForm > .accordion-item > .accordion-collapse > .accordion-body {
+            flex: 1 1 auto;
+            padding: 34px 34px 28px;
+            background: #ffffff;
+        }
+
+    #myMaturityForm .accordion-body > .row.g-3 {
+        row-gap: 10px !important;
+    }
+
+/* Make the old six-column desktop layout easier to read. */
+@media (min-width: 1200px) {
+    #myMaturityForm > .accordion-item > .accordion-collapse > .accordion-body > .row > .col-xl-2 {
+        flex: 0 0 auto;
+        width: 25%;
+    }
+}
+
+/* Form controls */
+#myMaturityForm .input-group {
+    width: 100%;
+}
+
+#myMaturityForm .input-group-text {
+    min-width: 54px;
+    justify-content: center;
+}
+
+#myMaturityForm .form-control,
+#myMaturityForm .form-select {
+    min-height: 38px;
+}
+
+#myMaturityForm .readonly-blocked {
+    background-color: #eef1f4;
+}
+
+#myMaturityForm .field-validation-error,
+#myMaturityForm .text-danger {
+    font-size: 12px;
+}
+
+/* =========================================================
+   SALARY SECTION
+   ========================================================= */
+
+#salaryDetails .accordion-body {
+    padding-bottom: 34px;
+}
+
+#salaryDetails h3 {
+    margin: 6px 0 2px;
+    font-size: 18px;
+}
+
+/* =========================================================
+   NAVIGATION BAR
+   ========================================================= */
+/*
+.wizard-navigation {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin-top: 16px;
+    padding: 14px 18px;
+    border: 1px solid var(--wizard-border);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -2px 14px rgba(31, 41, 55, 0.08);
+    backdrop-filter: blur(5px);
+}
+*/
+.wizard-navigation {
+    position: fixed;
+    bottom: 45px;
+    left: 16px;
+    right: 16px;
+    width: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 5px 5px;
+    background: #ffffff;
+    border-top: 1px solid #d9dde2;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.08);
+}
+
+.wizard-navigation-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.wizard-nav-btn {
+    min-width: 132px;
+    min-height: 42px;
+    font-weight: 600;
+}
+
+.wizard-step-count {
+    color: var(--wizard-muted);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Ensure the old final message stays below the navigation bar. */
+#msgerror {
+    margin-top: 10px;
+}
+
+/* Invalid section feedback */
+.wizard-section-invalid {
+    animation: wizardShake 0.22s linear 1;
+}
+
+@keyframes wizardShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 991.98px) {
+    .container-fluid.mt-2 {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    #myMaturityForm > .accordion-item.wizard-active {
+        min-height: calc(100vh - 235px);
+    }
+
+    #myMaturityForm > .accordion-item > .accordion-collapse > .accordion-body {
+        padding: 26px 22px 24px;
+    }
+
+    .wizard-progress {
+        justify-content: flex-start;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767.98px) {
+    .pagetitletwo h1 {
+        font-size: 24px;
+    }
+
+    #loanTypeSpan {
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    .application-wizard-header {
+        padding: 0;
+        margin-bottom: 12px;
+    }
+
+    .wizard-progress {
+        justify-content: flex-start;
+        padding-bottom: 8px;
+    }
+
+    .wizard-progress-item {
+        flex: 0 0 105px;
+        min-width: 105px;
+    }
+
+    .step-label {
+        font-size: 10px;
+    }
+
+    #myMaturityForm > .accordion-item.wizard-active {
+        min-height: auto;
+        border-radius: 8px;
+    }
+
+    #myMaturityForm > .accordion-item > .accordion-header .accordion-button {
+        min-height: 52px;
+        padding: 12px 14px;
+        font-size: 17px !important;
+    }
+
+    #myMaturityForm > .accordion-item > .accordion-collapse > .accordion-body {
+        padding: 20px 14px;
+    }
+
+    .wizard-navigation {
+        position: static;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .wizard-step-count {
+        order: -1;
+        width: 100%;
+        text-align: center;
+    }
+
+    .wizard-navigation-actions {
+        flex: 1 1 auto;
+    }
+
+    .wizard-nav-btn {
+        min-width: 108px;
+    }
+}
+
+#myMaturityForm {
+    width: 100%;
+    padding-bottom: 90px;
+}
+
+.wizard-btn {
+    min-width: 140px;
+    height: 42px;
+}
+
+.wizard-step-count {
+    font-size: 14px;
+    font-weight: 600;
+    color: #6c757d;
+}
+
+/*@media (max-width: 768px) {
+
+    .wizard-navigation {
+        padding: 10px 15px;
+    }
+
+    .wizard-step-count {
+        font-size: 12px;
+    }
+
+    .wizard-btn {
+        min-width: 105px;
+    }
+
+    #myMaturityForm {
+        padding-bottom: 80px;
+    }
+}*/
+
+@media (max-width: 768px) {
+
+    .wizard-navigation {
+        left: 8px;
+        right: 8px;
+        padding: 10px 12px;
+    }
+
+    .wizard-btn {
+        min-width: 105px;
+    }
+
+    .wizard-step-count {
+        font-size: 12px;
+    }
+
+    #myMaturityForm {
+        padding-bottom: 80px;
+    }
+}
+
+.select-wrapper .select-input.is-invalid {
+    border: 1px solid #dc3545 !important;
+}
+
+/* Invalid normal input */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+
+/* MDB select visible control */
+.select-wrapper .select-input.is-invalid {
+    border-color: #dc3545 !important;
+}
+
+
+/* Validation text */
+.wizard-validation-message {
+    color: #dc3545;
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: -4px;
+    margin-bottom: 5px;
+    padding-left: 53px;
+}

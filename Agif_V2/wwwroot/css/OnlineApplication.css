@@ -1399,10 +1399,11 @@ input[disabled] {
 
 .form-outline.active .form-label {
     position: absolute;
-    top: 0;
+    top: -3px;
     left: 0.75rem;
     padding: 0 5px;
-    background-color: #e9ecef !important;
+/*    background-color: #e9ecef !important;
+*/    background-color:white !important;
     z-index: 10;
     transform: translateY(-50%) scale(0.8) !important;
     transform-origin: 0 120%;

@@ -1402,7 +1402,6 @@
 
             },
             error: function (xhr, status, error) {
-                console.error('Error loading analytics:', error);
                 alert('Error loading analytics');
             }
         });
@@ -1739,7 +1738,6 @@
 
             },
             error: function (xhr, status, error) {
-                console.error('Error loading analytics:', error);
                 alert('Failed to load maturity data');
             }
         });

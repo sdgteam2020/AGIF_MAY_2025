@@ -2,7 +2,6 @@
 let rejectedRecords = [];
 $(document).ready(function () {
     if (typeof $.fn.DataTable === 'undefined') {
-        console.error('DataTables library is not loaded!');
         alert('DataTables library is not loaded. Please check your script references.');
         return;
     }
@@ -343,7 +342,6 @@ $(document).on('click', '.download-btn', function () {
 function BindUsersData(status) {
 
     if (typeof $.fn.DataTable === 'undefined') {
-        console.error('DataTables is not available');
         return;
     }
 
@@ -458,9 +456,9 @@ function BindUsersData(status) {
                 };
             },
             error: function (xhr, error, code) {
-                console.error('Error loading data:', error);
-                console.error('XHR:', xhr);
-                console.error('Code:', code);
+                alert('Error loading data:', error);
+                alert('XHR:', xhr);
+                alert('Code:', code);
                 alert('Error loading data. Please try again.');
             }
         },
@@ -518,7 +516,7 @@ function downloadApplication(applicationId, armyNo, applicationType) {
             }
         },
         error: function (xhr, status, error) {
-            console.error('Download failed:', error);
+            alert('Download failed:', error);
             alert('Download failed. Please try again.');
         }
     });
@@ -550,7 +548,7 @@ function getAllApplicationByDateWise() {
             console.log('Applications retrieved:', applicationIds);
         },
         error: function (xhr, status, error) {
-            console.error('Request failed:', error);
+            alert('Request failed:', error);
             alert('Failed to retrieve applications. Please try again.');
         }
     });
@@ -572,7 +570,7 @@ function downloadApplications(applicationIds) {
             window.location.href = downloadUrl; // triggers file download
         },
         error: function (xhr, status, error) {
-            console.error('Download failed:', error);
+            alert('Download failed:', error);
             alert('Download failed. Please try again.');
         }
     });

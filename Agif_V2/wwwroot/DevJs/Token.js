@@ -1,4 +1,6 @@
 ﻿const errormsg002 = "Someting Went Wrong";
+const dgisDownloadUrl = "https://dgis.army.mil";
+
 async function GetTokenDetails(txtArmyNo, txtName, msgid,btntoshow) {
   
 
@@ -59,7 +61,7 @@ async function GetTokenDetails(txtArmyNo, txtName, msgid,btntoshow) {
         $("#" + msgid).html(`<div  class="alert alert-danger" style="margin-top:5px;><i class="fa fa-times" aria-hidden="true" >
         </i><span class="m-lg-2 text-danger alert-danger tokenremarks">DGIS App Not running
         </span </div>
-       <a class="alert-info" href="https://dgis.army.mil" style="padding:5px; text-align:right; font-size:12px">Click To Download Dgis App For Digital Sign</a>
+       <a class="alert-info" href="${dgisDownloadUrl}" style="padding:5px; text-align:right; font-size:12px">Click To Download Dgis App For Digital Sign</a>
         `);
         $("#" + txtArmyNo).val("");
         $("#" + txtName).val("");

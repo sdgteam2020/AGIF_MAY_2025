@@ -12,7 +12,7 @@ namespace DataTransferObject.Model
 
         public int AdminProfileId { get; set; }
 
-        public string IpAddress { get; set; }
+        public int IpAddressId { get; set; }
 
         public int CoProfileId { get; set; }
         [ForeignKey("CoProfileId")]

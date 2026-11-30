@@ -120,7 +120,6 @@ class LoginManager {
                     throw new Error("Encryption returned empty result");
                 }
             } catch (err) {
-                console.error("Login encryption error:", err);
                 btn.prop('disabled', false).html('<i class="fas fa-sign-in-alt me-2"></i>Login');
                 alert("Security error. Please refresh and try again.");
             }

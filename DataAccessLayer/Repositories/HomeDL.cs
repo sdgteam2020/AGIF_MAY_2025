@@ -89,7 +89,7 @@ namespace DataAccessLayer.Repositories
                     Name = adminProfile.Name,
                     DomainId = adminUser.UserName,      // AspNetUsers.UserName
 
-                    IpAddress = logs.IpAddress,
+                    IpAddress = logs.IpAddressId.ToString(),
 
                     CoDomainId = coUser.UserName,       // AspNetUsers.UserName
                     CoProfileId = logs.CoProfileId,

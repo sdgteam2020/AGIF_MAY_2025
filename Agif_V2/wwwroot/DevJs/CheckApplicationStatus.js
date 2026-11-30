@@ -5,7 +5,6 @@
     // =========================================================
     function encryptPayload(plainText, keyBase64) {
         if (!keyBase64) {
-            console.error("Encryption key is missing!");
             return "";
         }
         var key = CryptoJS.enc.Base64.parse(keyBase64);
@@ -91,7 +90,6 @@
             const serverKey = $('#serverCryptoKey').val();
 
             if (!token) {
-                console.error('CSRF token not found on page');
                 alert('Security token missing. Please refresh the page.');
                 return;
             }
@@ -123,7 +121,6 @@
 
             if (!response.ok) {
                 if (response.status === 400) {
-                    console.error('CSRF validation failed');
                     alert('Security validation failed. Please refresh the page.');
                     return;
                 }
@@ -140,7 +137,6 @@
             }
 
         } catch (error) {
-            console.error('Search error:', error);
             alert('Search failed. Please try again.');
         } finally {
             const submitButton = $(this).find('button[type="submit"]');
@@ -294,7 +290,6 @@
                 }
             },
             error: function (xhr, status, error) {
-                console.error('Error fetching timeline:', error);
                 loadingDiv.hide();
                 timelineContent.html('<div class="alert alert-danger">Failed to load timeline. Please try again.</div>');
                 timelineContent.show();

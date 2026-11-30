@@ -43,7 +43,6 @@ $('#btnDownloadExcel').on('click', function () {
         },
         error: function (xhr, status, error) {
             Swal.close();
-            console.error('Export error:', error);
             Swal.fire({
                 title: 'Error',
                 text: 'An error occurred while exporting the data.',
@@ -259,9 +258,7 @@ function BindUsersData(status) {
                 return payload;
             },
             error: function (xhr, error, code) {
-                console.error('Error loading data:', error);
-                console.error('XHR Status:', xhr.status);
-                console.error('Response:', xhr.responseText);
+            
 
                 Swal.fire({
                     title: 'Error',
@@ -425,13 +422,11 @@ function updateUserStatus(domainId, isActive, toggleElement) {
             }
             else {
                 revertToggle(toggleElement, !isActive, 'status');
-                console.error('Failed to update user status:', response.message);
                 showErrorMessage('Failed to update user status: ' + response.message);
             }
         },
         error: function (xhr, status, error) {
             revertToggle(toggleElement, !isActive, 'status');
-            console.error('Error updating user status:', error);
             showErrorMessage('Error updating user status. Please try again.');
         }
     });
@@ -455,13 +450,11 @@ function updateUserFormation(domainId, isActive, toggleElement) {
             }
             else {
                 revertToggle(toggleElement, !isActive, 'status');
-                console.error('Failed to update user Formation:', response.message);
                 showErrorMessage('Failed to update user Formation: ' + response.message);
             }
         },
         error: function (xhr, status, error) {
             revertToggle(toggleElement, !isActive, 'status');
-            console.error('Error updating user status:', error);
             showErrorMessage('Error updating user formation. Please try again.');
         }
     });
@@ -488,13 +481,11 @@ function updateUserPrimary(domainId, isPrimary, toggleElement) {
             }
             else {
                 revertToggle(toggleElement, !isPrimary, 'primary');
-                console.error('Failed to update user primary status:', response.message);
                 showErrorMessage('Failed to update user role: ' + response.message);
             }
         },
         error: function (xhr, status, error) {
             revertToggle(toggleElement, !isPrimary, 'primary');
-            console.error('Error updating user primary status:', error);
             showErrorMessage('Error updating user role. Please try again.');
         }
     });
@@ -531,7 +522,6 @@ function deleteUser(domainId, profileId) {
             }
         },
         error: function (xhr, error, code) {
-            console.error('Error deleting user:', error);
             Swal.fire({
                 title: 'Error',
                 text: 'An error occurred while deleting the user.',
