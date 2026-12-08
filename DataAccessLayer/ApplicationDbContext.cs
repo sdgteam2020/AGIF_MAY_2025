@@ -69,11 +69,11 @@ namespace DataAccessLayer
         public virtual DbSet<AddressDetailsModel> trnAddressDetails { get; set; }
         public virtual DbSet<AccountDetailsModel> trnAccountDetails { get; set; }
 
-        public virtual DbSet<ClaimAddressDetailsModel> trnClaimAddressDetails { get; set; }
+        //public virtual DbSet<ClaimAddressDetailsModel> trnClaimAddressDetails { get; set; }
 
-        public virtual DbSet<ClaimAccountDetailsModel> trnClaimAccountDetails { get; set; }
+        //public virtual DbSet<ClaimAccountDetailsModel> trnClaimAccountDetails { get; set; }
 
-        public virtual DbSet<ClaimDigitalSignRecords> trnClaimDigitalSignRecords { get; set; }
+        //public virtual DbSet<ClaimDigitalSignRecords> trnClaimDigitalSignRecords { get; set; }
 
         public virtual DbSet<TrnClaimStatusCounter> TrnClaimStatusCounter { get; set; }
         public virtual DbSet<TrnApprovedLog> TrnApprovedLogs { get; set; }
@@ -123,6 +123,77 @@ namespace DataAccessLayer
                 .WithMany(x => x.ErrorLogs)
                 .HasForeignKey(x => x.ExceptionTypeId)
                 .OnDelete(DeleteBehavior.Restrict);
+
+            // ==============================================
+            // COMMON APPLICATION ADDRESS RELATIONSHIP
+            // ==============================================
+
+            builder.Entity<AddressDetailsModel>()
+                .HasOne(x => x.CommonDataModels)
+                .WithMany()
+                .HasForeignKey(x => x.ApplicationId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_trnAddressDetails_trnApplications_ApplicationId");
+
+            // ==============================================
+            // CLAIM APPLICATION ADDRESS RELATIONSHIP
+            // ==============================================
+
+            builder.Entity<AddressDetailsModel>()
+                .HasOne(x => x.ClaimCommonModels)
+                .WithMany()
+                .HasForeignKey(x => x.ClaimApplicationId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_trnAddressDetails_trnClaim_ClaimApplicationId");
+
+            // ==============================================
+            // ADDRESS CHECK CONSTRAINT
+            // ==============================================
+
+            builder.Entity<AddressDetailsModel>()
+                .ToTable(t => t.HasCheckConstraint(
+                    "CK_trnAddressDetails_Application",
+                    @"([ApplicationId] IS NOT NULL AND [ClaimApplicationId] IS NULL)
+            OR
+            ([ApplicationId] IS NULL AND [ClaimApplicationId] IS NOT NULL)"
+                ));
+
+            // ==============================================
+            // COMMON APPLICATION ACCOUNT RELATIONSHIP
+            // ==============================================
+
+            builder.Entity<AccountDetailsModel>()
+                .HasOne(x => x.CommonDataModels)
+                .WithMany()
+                .HasForeignKey(x => x.ApplicationId)
+                .HasPrincipalKey(x => x.ApplicationId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_trnAccountDetails_trnApplications_ApplicationId");
+
+            // ==============================================
+            // CLAIM APPLICATION ACCOUNT RELATIONSHIP
+            // ==============================================
+
+            builder.Entity<AccountDetailsModel>()
+                .HasOne(x => x.ClaimCommonModels)
+                .WithMany()
+                .HasForeignKey(x => x.ClaimApplicationId)
+                .HasPrincipalKey(x => x.ApplicationId)
+                .OnDelete(DeleteBehavior.NoAction)
+                .HasConstraintName("FK_trnAccountDetails_trnClaim_ClaimApplicationId");
+
+            // ==============================================
+            // ACCOUNT CHECK CONSTRAINT
+            // ==============================================
+
+            builder.Entity<AccountDetailsModel>()
+                .ToTable(t => t.HasCheckConstraint(
+                    "CK_trnAccountDetails_Application",
+                    @"([ApplicationId] IS NOT NULL AND [ClaimApplicationId] IS NULL)
+        OR
+        ([ApplicationId] IS NULL AND [ClaimApplicationId] IS NOT NULL)"
+                ));
+
             base.OnModelCreating(builder);
 
             builder.Entity<ApplicationUser>()

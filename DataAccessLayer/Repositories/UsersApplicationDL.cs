@@ -172,7 +172,7 @@ namespace DataAccessLayer.Repositories
                 var query = from appl in _db.trnClaim
                             join prefix in _db.MArmyPrefixes on appl.ArmyPrefix equals prefix.Id
                             join applType in _db.WithdrawalPurpose on appl.WithdrawPurpose equals applType.Id
-                            join digitalSign in _db.trnClaimDigitalSignRecords on appl.ApplicationId equals digitalSign.ApplId into ds
+                            join digitalSign in _db.trnDigitalSignRecords on appl.ApplicationId equals digitalSign.ClaimApplId into ds
                             from digitalSign in ds.DefaultIfEmpty()
                             select new { appl, prefix, applType, digitalSign };
 
@@ -231,7 +231,7 @@ namespace DataAccessLayer.Repositories
                                                      join unit in _db.MUnits on appl.PresentUnit equals unit.UnitId
                                                      join statusName in _db.StatusTable on appl.StatusCode equals statusName.ClaimStatusCode
                                                      join applType in _db.WithdrawalPurpose on appl.WithdrawPurpose equals applType.Id
-                                                     join digitalSign in _db.trnClaimDigitalSignRecords on appl.ApplicationId equals digitalSign.ApplId
+                                                     join digitalSign in _db.trnDigitalSignRecords on appl.ApplicationId equals digitalSign.ClaimApplId
                                                      orderby digitalSign.SignOn descending
                                                      select new DTOGetApplResponse
                                                      {
@@ -291,7 +291,7 @@ namespace DataAccessLayer.Repositories
         public async Task<List<DTOGetApplResponse>> GetClaimApplicationByDate(DateTime date)
         {
             var result = await (from appl in _db.trnClaim
-                                join DigitalSignRecords in _db.trnClaimDigitalSignRecords on appl.ApplicationId equals DigitalSignRecords.ApplId
+                                join DigitalSignRecords in _db.trnDigitalSignRecords on appl.ApplicationId equals DigitalSignRecords.ClaimApplId
                                 where EF.Functions.DateDiffDay(DigitalSignRecords.SignOn, date) == 0 && (appl.StatusCode == 102 || appl.StatusCode == 104)
                                 select new DTOGetApplResponse
                                 {

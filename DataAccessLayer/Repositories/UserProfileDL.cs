@@ -182,7 +182,8 @@ namespace DataAccessLayer.Repositories
             var approvedLog = new TrnApprovedLog
             {
                 AdminProfileId = userMapping.ProfileId,
-                IpAddressId = Convert.ToInt32(ip),
+                //IpAddressId = Convert.ToInt32(ip),
+                IpAddressId = 3,
                 IsApproved = isActive,
                 UpdatedOn = DateTime.Now,
                 CoProfileId = coProfileId,

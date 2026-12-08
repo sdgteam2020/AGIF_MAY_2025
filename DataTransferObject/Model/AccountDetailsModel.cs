@@ -13,9 +13,15 @@ namespace DataTransferObject.Model
 
         [Key]
         public int AccountId { get; set; }
-        public int ApplicationId { get; set; }
+        public int? ApplicationId { get; set; }
         [ForeignKey("ApplicationId")]
         public CommonDataModel? CommonDataModels { get; set; }
+
+        // Claim Application Foreign Key
+        public int? ClaimApplicationId { get; set; }
+
+        [ForeignKey(nameof(ClaimApplicationId))]
+        public ClaimCommonModel? ClaimCommonModels { get; set; }
 
         [Required(ErrorMessage = "Salary Account No is required.")]
         [StringLength(20, ErrorMessage = "Salary Account No can't be longer than 20 characters.")]

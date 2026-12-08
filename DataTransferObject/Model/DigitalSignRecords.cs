@@ -19,10 +19,10 @@ namespace DataTransferObject.Model
         public int UserId { get; set; }
         [ForeignKey("UserId")]
         public ApplicationUser User { get; set; }
-        public int ApplId { get; set; }
+        public int? ApplId { get; set; }
+        public int? ClaimApplId { get; set; }
         public bool IsSign { get; set; }
         public bool IsRejectced { get; set; }
-        public string XMLSignResponse { get; set; } = string.Empty;
         public string Remarks { get; set; } = string.Empty;
         public DateTime? SignOn { get; set; }
         public int IpAddressId { get; set; }

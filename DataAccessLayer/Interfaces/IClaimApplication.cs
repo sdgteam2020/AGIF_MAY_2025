@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 
 namespace DataAccessLayer.Interfaces
 {
-    public interface IClaimApplication : IGenericRepositoryDL<ClaimDigitalSignRecords>
-    { 
+    //public interface IClaimApplication : IGenericRepositoryDL<ClaimDigitalSignRecords>
+    //{ 
 
-    }
+    //}
 }

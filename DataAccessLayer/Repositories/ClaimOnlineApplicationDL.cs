@@ -116,8 +116,8 @@ namespace DataAccessLayer.Repositories
             await DeleteEntityIfExists(_context.trnEducationDetails, appId);
             await DeleteEntityIfExists(_context.trnMarriageward, appId);
             await DeleteEntityIfExists(_context.trnPropertyRenovation, appId);
-            await DeleteEntityIfExists(_context.trnClaimAccountDetails, appId);
-            await DeleteEntityIfExists(_context.trnClaimAddressDetails, appId);
+            await DeleteEntityIfExists(_context.trnAccountDetails, appId);
+            await DeleteEntityIfExists(_context.trnAddressDetails, appId);
 
             var documents = await _context.trnClaimDocumentUpload
                 .Where(d => d.ApplicationId == appId)
@@ -491,10 +491,10 @@ namespace DataAccessLayer.Repositories
                           from presentUnit in presentUnitGroup.DefaultIfEmpty()
                           join applicationType in _context.WithdrawalPurpose on common.WithdrawPurpose equals applicationType.Id
 
-                          join AddressDetails in _context.trnClaimAddressDetails on common.ApplicationId equals AddressDetails.ApplicationId into AddressDetailsModelGroup
+                          join AddressDetails in _context.trnAddressDetails on common.ApplicationId equals AddressDetails.ClaimApplicationId into AddressDetailsModelGroup
                           from AddressDetails in AddressDetailsModelGroup.DefaultIfEmpty()
 
-                          join AccountDetails in _context.trnClaimAccountDetails on common.ApplicationId equals AccountDetails.ApplicationId into AccountDetailsModelGroup
+                          join AccountDetails in _context.trnAccountDetails on common.ApplicationId equals AccountDetails.ClaimApplicationId into AccountDetailsModelGroup
                           from AccountDetails in AccountDetailsModelGroup.DefaultIfEmpty()
 
                           join StateDetails in _context.MState on AddressDetails.State equals StateDetails.StateId into StateDetailsModelGroup
@@ -813,10 +813,10 @@ namespace DataAccessLayer.Repositories
                           from presentUnit in presentUnitGroup.DefaultIfEmpty()
                           join applicationType in _context.WithdrawalPurpose on common.WithdrawPurpose equals applicationType.Id
 
-                          join AddressDetails in _context.trnClaimAddressDetails on common.ApplicationId equals AddressDetails.ApplicationId into AddressDetailsModelGroup
+                          join AddressDetails in _context.trnAddressDetails on common.ApplicationId equals AddressDetails.ClaimApplicationId into AddressDetailsModelGroup
                           from AddressDetails in AddressDetailsModelGroup.DefaultIfEmpty()
 
-                          join AccountDetails in _context.trnClaimAccountDetails on common.ApplicationId equals AccountDetails.ApplicationId into AccountDetailsModelGroup
+                          join AccountDetails in _context.trnAccountDetails on common.ApplicationId equals AccountDetails.ClaimApplicationId into AccountDetailsModelGroup
                           from AccountDetails in AccountDetailsModelGroup.DefaultIfEmpty()
 
                           join StateDetails in _context.MState on AddressDetails.State equals StateDetails.StateId into StateDetailsModelGroup
@@ -922,13 +922,13 @@ namespace DataAccessLayer.Repositories
 
 
 
-                         join AddressDetails in _context.trnClaimAddressDetails on common.ApplicationId equals AddressDetails.ApplicationId into AddressDetailsModelGroup
+                         join AddressDetails in _context.trnAddressDetails on common.ApplicationId equals AddressDetails.ClaimApplicationId into AddressDetailsModelGroup
                          from AddressDetails in AddressDetailsModelGroup.DefaultIfEmpty()
 
-                         join AccountDetails in _context.trnClaimAccountDetails on common.ApplicationId equals AccountDetails.ApplicationId into AccountDetailsModelGroup
+                         join AccountDetails in _context.trnAccountDetails on common.ApplicationId equals AccountDetails.ClaimApplicationId into AccountDetailsModelGroup
                          from AccountDetails in AccountDetailsModelGroup.DefaultIfEmpty()
 
-                         join DigitalSignRecords in _context.trnClaimDigitalSignRecords on common.ApplicationId equals DigitalSignRecords.ApplId into DigitalSignRecordsGroup
+                         join DigitalSignRecords in _context.trnDigitalSignRecords on common.ApplicationId equals DigitalSignRecords.ClaimApplId into DigitalSignRecordsGroup
                          from DigitalSignRecords in DigitalSignRecordsGroup.DefaultIfEmpty()
 
                          join ip in _context.MIpAddresses on common.IpAddressId equals ip.IpAddressId into ipGroup
@@ -1148,10 +1148,10 @@ namespace DataAccessLayer.Repositories
                           from presentUnit in presentUnitGroup.DefaultIfEmpty()
                           join applicationType in _context.WithdrawalPurpose on common.WithdrawPurpose equals applicationType.Id
 
-                          join AddressDetails in _context.trnClaimAddressDetails on common.ApplicationId equals AddressDetails.ApplicationId into AddressDetailsModelGroup
+                          join AddressDetails in _context.trnAddressDetails on common.ApplicationId equals AddressDetails.ClaimApplicationId into AddressDetailsModelGroup
                           from AddressDetails in AddressDetailsModelGroup.DefaultIfEmpty()
 
-                          join AccountDetails in _context.trnClaimAccountDetails on common.ApplicationId equals AccountDetails.ApplicationId into AccountDetailsModelGroup
+                          join AccountDetails in _context.trnAccountDetails on common.ApplicationId equals AccountDetails.ClaimApplicationId into AccountDetailsModelGroup
                           from AccountDetails in AccountDetailsModelGroup.DefaultIfEmpty()
 
                           join BankDetails in _context.MBank on AccountDetails.BankId equals BankDetails.BankId into BankDetailsModelGroup

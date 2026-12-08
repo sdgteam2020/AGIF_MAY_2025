@@ -16,8 +16,8 @@ namespace DataTransferObject.Request
 
         public ClaimCommonModel? ClaimCommonData { get; set; }
 
-        public ClaimAccountDetailsModel? AccountDetails { get; set; }
-        public ClaimAddressDetailsModel? AddressDetails { get; set; }
+        public AccountDetailsModel? AccountDetails { get; set; }
+        public AddressDetailsModel? AddressDetails { get; set; }
 
         public string? Category { get; set; }
 

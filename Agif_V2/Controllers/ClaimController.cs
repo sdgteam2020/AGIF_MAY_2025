@@ -22,8 +22,8 @@ namespace Agif_V2.Controllers
         private readonly IWebHostEnvironment _env;
  
         private readonly PdfUpload _pdfUpload;
-        private readonly IClaimAddress _ClaimAddress;
-        private readonly IClaimAccount _ClaimAccount;
+        //private readonly IClaimAddress _ClaimAddress;
+        //private readonly IClaimAccount _ClaimAccount;
         private readonly FileUtility _fileUtility;
         private readonly Watermark _watermark;
         private readonly IModelStateLogger _modelStateLogger;
@@ -31,7 +31,7 @@ namespace Agif_V2.Controllers
         private readonly ModelValidations _modelValidations;
         private readonly ApplicationDbContext _context;
 
-        public ClaimController(IClaimOnlineApplication OnlineApplication, IMasterOnlyTable MasterOnlyTable, ClaimPdfGenerator pdfGenerator, IWebHostEnvironment env, MergePdf mergePdf,IClaimDocumentUpload claimDocumentUpload, PdfUpload pdfUpload, IClaimAddress claimAddress, IClaimAccount claimAccount, FileUtility fileUtility, Watermark watermark, IModelStateLogger modelStateLogger, IModelValidationService modelValidationService, ModelValidations modelValidations, ApplicationDbContext context)
+        public ClaimController(IClaimOnlineApplication OnlineApplication, IMasterOnlyTable MasterOnlyTable, ClaimPdfGenerator pdfGenerator, IWebHostEnvironment env, MergePdf mergePdf,IClaimDocumentUpload claimDocumentUpload, PdfUpload pdfUpload, FileUtility fileUtility, Watermark watermark, IModelStateLogger modelStateLogger, IModelValidationService modelValidationService, ModelValidations modelValidations, ApplicationDbContext context)
         {
 
             _IClaimonlineApplication1 = OnlineApplication;      
@@ -40,8 +40,8 @@ namespace Agif_V2.Controllers
             _mergePdf = mergePdf;
             this._IclaimDocumentUpload = claimDocumentUpload;
             this._pdfUpload = pdfUpload;
-            _ClaimAddress = claimAddress;
-            _ClaimAccount = claimAccount;
+            //_ClaimAddress = claimAddress;
+            //_ClaimAccount = claimAccount;
             _fileUtility = fileUtility;
             _watermark = watermark;
             _modelStateLogger = modelStateLogger;
@@ -130,8 +130,8 @@ namespace Agif_V2.Controllers
 
         public async Task<IActionResult> ApplicationDetails()
         {
-             int applicationId = Convert.ToInt32(TempData["ClaimapplicationId"]);
-          //  int applicationId = 30044;
+            // int applicationId = Convert.ToInt32(TempData["ClaimapplicationId"]);
+            int applicationId = 43053;
 
             TempData.Keep("ClaimapplicationId");
 
@@ -532,19 +532,82 @@ namespace Agif_V2.Controllers
             return await _IClaimonlineApplication1.AddWithReturn(model.ClaimCommonData);
         }
 
+        //private async Task SaveAddressAndAccountDetailsAsync(DTOClaimApplication model, int applicationId)
+        //{
+        //    //if (model.AddressDetails != null)
+        //    //{
+        //    //    model.AddressDetails.ApplicationId = applicationId;
+        //    //    await _ClaimAddress.Add(model.AddressDetails);
+        //    //}
+        //    if (model.AddressDetails != null)
+        //    {
+        //        var address = new AddressDetailsModel
+        //        {
+        //            ApplicationId = applicationId,
+        //            ClaimApplicationId = null,
+        //            Vill_Town = model.AddressDetails.Vill_Town,
+        //            PostOffice = model.AddressDetails.PostOffice,
+        //            Distt = model.AddressDetails.Distt,
+        //            State = model.AddressDetails.State,
+        //            Code = model.AddressDetails.Code,
+        //            UpdatedOn = DateTime.Now
+        //        };
+
+        //        await _context.Set<AddressDetailsModel>().AddAsync(address);
+
+        //        await _context.SaveChangesAsync();
+        //    }
+        //    if (model.AccountDetails != null)
+        //    {
+        //        model.AccountDetails.ApplicationId = applicationId;
+        //        await _ClaimAccount.Add(model.AccountDetails);
+        //    }
+        //}
+
         private async Task SaveAddressAndAccountDetailsAsync(DTOClaimApplication model, int applicationId)
         {
+            // ==========================================
+            // SAVE CLAIM ADDRESS DETAILS
+            // ==========================================
+
             if (model.AddressDetails != null)
             {
-                model.AddressDetails.ApplicationId = applicationId;
-                await _ClaimAddress.Add(model.AddressDetails);
+                var address = new AddressDetailsModel
+                {
+                    ApplicationId = null,
+                    ClaimApplicationId = applicationId,
+                    Vill_Town = model.AddressDetails.Vill_Town,
+                    PostOffice = model.AddressDetails.PostOffice,
+                    Distt = model.AddressDetails.Distt,
+                    State = model.AddressDetails.State,
+                    Code = model.AddressDetails.Code,
+                    UpdatedOn = DateTime.Now
+                };
+
+                await _context.trnAddressDetails.AddAsync(address);
             }
+
+            // ==========================================
+            // SAVE CLAIM ACCOUNT DETAILS
+            // ==========================================
 
             if (model.AccountDetails != null)
             {
-                model.AccountDetails.ApplicationId = applicationId;
-                await _ClaimAccount.Add(model.AccountDetails);
+                var account = new AccountDetailsModel
+                {
+                    ApplicationId = null,
+                    ClaimApplicationId = applicationId,
+                    SalaryAcctNo = model.AccountDetails.SalaryAcctNo,
+                    IfsCode = model.AccountDetails.IfsCode,
+                    BankId = model.AccountDetails.BankId,
+                    NameOfBankBranch = model.AccountDetails.NameOfBankBranch,
+                    UpdatedOn = DateTime.Now
+                };
+
+                await _context.trnAccountDetails.AddAsync(account);
             }
+
+            await _context.SaveChangesAsync();
         }
 
         private async Task<string> SubmitFormAsync(DTOClaimApplication model, int applicationId)

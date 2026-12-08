@@ -29,18 +29,18 @@ namespace Agif_V2.Controllers
         private readonly IApplication _application;
         private readonly IUserProfile _userProfile;
         private readonly IClaimOnlineApplication _IClaimonlineApplication1;
-        private readonly IClaimApplication _claimApplication;
+        //private readonly IClaimApplication _claimApplication;
         private readonly Watermark _watermark;
         private readonly PdfUpload _pdfUpload;
 
-        public ApplicationRequestController(IUsersApplications usersApplications, IOnlineApplication _onlineApplication, IApplication _application, IUserProfile _userProfile, IClaimOnlineApplication claimOnlineApplication, IClaimApplication claimApplication, Watermark watermark, PdfUpload pdfUpload)
+        public ApplicationRequestController(IUsersApplications usersApplications, IOnlineApplication _onlineApplication, IApplication _application, IUserProfile _userProfile, IClaimOnlineApplication claimOnlineApplication, Watermark watermark, PdfUpload pdfUpload)
         {
             _userApplication = usersApplications;
             this._onlineApplication = _onlineApplication;
             this._application = _application;
             this._userProfile = _userProfile;
             this._IClaimonlineApplication1 = claimOnlineApplication;
-            _claimApplication = claimApplication;
+           // _claimApplication = claimApplication;
             _watermark = watermark;
             _pdfUpload = pdfUpload;
         }
@@ -386,7 +386,7 @@ namespace Agif_V2.Controllers
                 var digitalSignRecords = new DigitalSignRecords
                 {
                     ApplId = applId,
-                    XMLSignResponse = xmlResString,
+                    //XMLSignResponse = xmlResString,
                     SignOn = DateTime.Now,
                     Remarks = remarks,
                     IsSign = true,
@@ -454,10 +454,11 @@ namespace Agif_V2.Controllers
                     ipAddress= HttpContext.Connection.RemoteIpAddress?.ToString() ?? string.Empty;
 
                 int ipAddressId = await _onlineApplication.GetIpAddressId(ipAddress);
-                var digitalSignRecords = new ClaimDigitalSignRecords
+                var digitalSignRecords = new DigitalSignRecords
                     {
-                        ApplId = applId,
-                        XMLSignResponse = xmlResString,
+                        ApplId = null,
+                        ClaimApplId = applId,
+                    //XMLSignResponse = xmlResString,
                         SignOn = DateTime.Now,
                         Remarks = remarks,
                         IsSign = true,
@@ -477,7 +478,7 @@ namespace Agif_V2.Controllers
                 };
                 await _IClaimonlineApplication1.InsertStatusCounter(trnStatusCounter);
 
-                await _claimApplication.Add(digitalSignRecords);
+                await _application.Add(digitalSignRecords);
 
             }
             catch (Exception ex)
@@ -559,9 +560,10 @@ namespace Agif_V2.Controllers
                 ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? string.Empty;
 
             int ipAddressId = await _onlineApplication.GetIpAddressId(ipAddress);
-            var digitalSignRecords = new ClaimDigitalSignRecords
+            var digitalSignRecords = new DigitalSignRecords
             {
-                ApplId = applId,
+                ApplId = null,
+                ClaimApplId = applId,
                 SignOn = DateTime.Now,
                 Remarks = rem,
                 IsSign = false,
@@ -570,7 +572,7 @@ namespace Agif_V2.Controllers
                 UserId = dTOTempSession.UserId,
                 ProfileId = dTOTempSession.ProfileId
             };
-            await _claimApplication.Add(digitalSignRecords);
+            await _application.Add(digitalSignRecords);
 
             await _IClaimonlineApplication1.UpdateApplicationStatus(applId, 103);
 

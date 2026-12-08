@@ -122,10 +122,13 @@ namespace DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountId"));
 
-                    b.Property<int>("ApplicationId")
+                    b.Property<int?>("ApplicationId")
                         .HasColumnType("int");
 
                     b.Property<int>("BankId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ClaimApplicationId")
                         .HasColumnType("int");
 
                     b.Property<string>("IfsCode")
@@ -152,7 +155,12 @@ namespace DataAccessLayer.Migrations
 
                     b.HasIndex("BankId");
 
-                    b.ToTable("trnAccountDetails");
+                    b.HasIndex("ClaimApplicationId");
+
+                    b.ToTable("trnAccountDetails", t =>
+                        {
+                            t.HasCheckConstraint("CK_trnAccountDetails_Application", "([ApplicationId] IS NOT NULL AND [ClaimApplicationId] IS NULL)\r\n        OR\r\n        ([ApplicationId] IS NULL AND [ClaimApplicationId] IS NOT NULL)");
+                        });
                 });
 
             modelBuilder.Entity("DataTransferObject.Model.AddressDetailsModel", b =>
@@ -163,7 +171,10 @@ namespace DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AddressId"));
 
-                    b.Property<int>("ApplicationId")
+                    b.Property<int?>("ApplicationId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ClaimApplicationId")
                         .HasColumnType("int");
 
                     b.Property<string>("Code")
@@ -194,11 +205,16 @@ namespace DataAccessLayer.Migrations
 
                     b.HasIndex("ApplicationId");
 
+                    b.HasIndex("ClaimApplicationId");
+
                     b.HasIndex("Distt");
 
                     b.HasIndex("State");
 
-                    b.ToTable("trnAddressDetails");
+                    b.ToTable("trnAddressDetails", t =>
+                        {
+                            t.HasCheckConstraint("CK_trnAddressDetails_Application", "([ApplicationId] IS NOT NULL AND [ClaimApplicationId] IS NULL)\r\n            OR\r\n            ([ApplicationId] IS NULL AND [ClaimApplicationId] IS NOT NULL)");
+                        });
                 });
 
             modelBuilder.Entity("DataTransferObject.Model.BonusJCO_OR", b =>
@@ -279,8 +295,8 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("CompanyName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("DL_IssuingAuth")
                         .IsRequired()
@@ -294,16 +310,16 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("DrivingLicenseNo")
                         .IsRequired()
-                        .HasMaxLength(50)
-                        .HasColumnType("nvarchar(50)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<string>("ModelName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<DateTime>("UpdatedOn")
                         .HasColumnType("datetime2");
@@ -330,93 +346,6 @@ namespace DataAccessLayer.Migrations
                     b.HasIndex("VehTypeId");
 
                     b.ToTable("trnCar");
-                });
-
-            modelBuilder.Entity("DataTransferObject.Model.ClaimAccountDetailsModel", b =>
-                {
-                    b.Property<int>("AccountId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountId"));
-
-                    b.Property<int>("ApplicationId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("BankId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("IfsCode")
-                        .IsRequired()
-                        .HasMaxLength(11)
-                        .HasColumnType("nvarchar(11)");
-
-                    b.Property<string>("NameOfBankBranch")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<string>("SalaryAcctNo")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("nvarchar(20)");
-
-                    b.Property<DateTime>("UpdatedOn")
-                        .HasColumnType("datetime2");
-
-                    b.HasKey("AccountId");
-
-                    b.HasIndex("ApplicationId");
-
-                    b.HasIndex("BankId");
-
-                    b.ToTable("trnClaimAccountDetails");
-                });
-
-            modelBuilder.Entity("DataTransferObject.Model.ClaimAddressDetailsModel", b =>
-                {
-                    b.Property<int>("AddressId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AddressId"));
-
-                    b.Property<int>("ApplicationId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasMaxLength(6)
-                        .HasColumnType("nvarchar(6)");
-
-                    b.Property<int>("Distt")
-                        .HasColumnType("int");
-
-                    b.Property<string>("PostOffice")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.Property<int>("State")
-                        .HasColumnType("int");
-
-                    b.Property<DateTime>("UpdatedOn")
-                        .HasColumnType("datetime2");
-
-                    b.Property<string>("Vill_Town")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("AddressId");
-
-                    b.HasIndex("ApplicationId");
-
-                    b.HasIndex("Distt");
-
-                    b.HasIndex("State");
-
-                    b.ToTable("trnClaimAddressDetails");
                 });
 
             modelBuilder.Entity("DataTransferObject.Model.ClaimCommonModel", b =>
@@ -648,54 +577,6 @@ namespace DataAccessLayer.Migrations
                     b.HasIndex("WithdrawPurpose");
 
                     b.ToTable("trnClaim");
-                });
-
-            modelBuilder.Entity("DataTransferObject.Model.ClaimDigitalSignRecords", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int>("ApplId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("IpAddressId")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("IsRejectced")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsSign")
-                        .HasColumnType("bit");
-
-                    b.Property<int>("ProfileId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("Remarks")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<DateTime?>("SignOn")
-                        .HasColumnType("datetime2");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.Property<string>("XMLSignResponse")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("IpAddressId");
-
-                    b.HasIndex("ProfileId");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("trnClaimDigitalSignRecords");
                 });
 
             modelBuilder.Entity("DataTransferObject.Model.ClaimDocumentUpload", b =>
@@ -1003,7 +884,10 @@ namespace DataAccessLayer.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("ApplId")
+                    b.Property<int?>("ApplId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("ClaimApplId")
                         .HasColumnType("int");
 
                     b.Property<int>("IpAddressId")
@@ -1027,10 +911,6 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
-
-                    b.Property<string>("XMLSignResponse")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
 
                     b.HasKey("Id");
 
@@ -1098,11 +978,13 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("ChildName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("CollegeInstitution")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("CourseForWithdrawal")
                         .IsRequired()
@@ -1205,15 +1087,16 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("PropertyAddress")
                         .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<decimal>("PropertyCost")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("PropertySeller")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<int>("PropertyType")
                         .HasColumnType("int");
@@ -1728,6 +1611,7 @@ namespace DataAccessLayer.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("MWId"));
 
                     b.Property<int>("AgeOfWard")
+                        .HasMaxLength(2)
                         .HasColumnType("int");
 
                     b.Property<int>("ApplicationId")
@@ -1764,7 +1648,8 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("NameOfChild")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<DateTime>("UpdatedOn")
                         .HasColumnType("datetime2");
@@ -1807,8 +1692,8 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("PCA_companyName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<string>("PCA_dealerName")
                         .IsRequired()
@@ -1817,8 +1702,8 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("PCA_modelName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.Property<DateTime>("UpdatedOn")
                         .HasColumnType("datetime2");
@@ -1851,7 +1736,8 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("AddressOfProperty")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.Property<int>("ApplicationId")
                         .HasColumnType("int");
@@ -1864,7 +1750,8 @@ namespace DataAccessLayer.Migrations
 
                     b.Property<string>("PropertyHolderName")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<string>("TotalExpenditureFilePdf")
                         .HasColumnType("nvarchar(max)");
@@ -1899,9 +1786,8 @@ namespace DataAccessLayer.Migrations
                     b.Property<int>("CoUserId")
                         .HasColumnType("int");
 
-                    b.Property<string>("IpAddress")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("IpAddressId")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsApproved")
                         .HasColumnType("bit");
@@ -2261,8 +2147,8 @@ namespace DataAccessLayer.Migrations
                     b.HasOne("DataTransferObject.Model.CommonDataModel", "CommonDataModels")
                         .WithMany()
                         .HasForeignKey("ApplicationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_trnAccountDetails_trnApplications_ApplicationId");
 
                     b.HasOne("DataTransferObject.Model.MBank", "Bank")
                         .WithMany()
@@ -2270,7 +2156,15 @@ namespace DataAccessLayer.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("DataTransferObject.Model.ClaimCommonModel", "ClaimCommonModels")
+                        .WithMany()
+                        .HasForeignKey("ClaimApplicationId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_trnAccountDetails_trnClaim_ClaimApplicationId");
+
                     b.Navigation("Bank");
+
+                    b.Navigation("ClaimCommonModels");
 
                     b.Navigation("CommonDataModels");
                 });
@@ -2280,8 +2174,14 @@ namespace DataAccessLayer.Migrations
                     b.HasOne("DataTransferObject.Model.CommonDataModel", "CommonDataModels")
                         .WithMany()
                         .HasForeignKey("ApplicationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_trnAddressDetails_trnApplications_ApplicationId");
+
+                    b.HasOne("DataTransferObject.Model.ClaimCommonModel", "ClaimCommonModels")
+                        .WithMany()
+                        .HasForeignKey("ClaimApplicationId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_trnAddressDetails_trnClaim_ClaimApplicationId");
 
                     b.HasOne("DataTransferObject.Model.MDist", "MDist")
                         .WithMany()
@@ -2294,6 +2194,8 @@ namespace DataAccessLayer.Migrations
                         .HasForeignKey("State")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("ClaimCommonModels");
 
                     b.Navigation("CommonDataModels");
 
@@ -2327,52 +2229,6 @@ namespace DataAccessLayer.Migrations
                     b.Navigation("MLoanFreq");
 
                     b.Navigation("MVehType");
-                });
-
-            modelBuilder.Entity("DataTransferObject.Model.ClaimAccountDetailsModel", b =>
-                {
-                    b.HasOne("DataTransferObject.Model.ClaimCommonModel", "ClaimCommonDataModels")
-                        .WithMany()
-                        .HasForeignKey("ApplicationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DataTransferObject.Model.MBank", "Bank")
-                        .WithMany()
-                        .HasForeignKey("BankId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Bank");
-
-                    b.Navigation("ClaimCommonDataModels");
-                });
-
-            modelBuilder.Entity("DataTransferObject.Model.ClaimAddressDetailsModel", b =>
-                {
-                    b.HasOne("DataTransferObject.Model.ClaimCommonModel", "ClaimCommonDataModels")
-                        .WithMany()
-                        .HasForeignKey("ApplicationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DataTransferObject.Model.MDist", "MDist")
-                        .WithMany()
-                        .HasForeignKey("Distt")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DataTransferObject.Model.MState", "MState")
-                        .WithMany()
-                        .HasForeignKey("State")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("ClaimCommonDataModels");
-
-                    b.Navigation("MDist");
-
-                    b.Navigation("MState");
                 });
 
             modelBuilder.Entity("DataTransferObject.Model.ClaimCommonModel", b =>
@@ -2449,33 +2305,6 @@ namespace DataAccessLayer.Migrations
                     b.Navigation("MUnitsPresent");
 
                     b.Navigation("WithdrawalPurposetype");
-                });
-
-            modelBuilder.Entity("DataTransferObject.Model.ClaimDigitalSignRecords", b =>
-                {
-                    b.HasOne("DataTransferObject.Model.MIpAddress", "MIpAddress")
-                        .WithMany()
-                        .HasForeignKey("IpAddressId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DataTransferObject.Model.UserProfile", "UserProfile")
-                        .WithMany()
-                        .HasForeignKey("ProfileId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("DataTransferObject.Identitytable.ApplicationUser", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("MIpAddress");
-
-                    b.Navigation("User");
-
-                    b.Navigation("UserProfile");
                 });
 
             modelBuilder.Entity("DataTransferObject.Model.ClaimDocumentUpload", b =>
