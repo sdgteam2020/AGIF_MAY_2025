@@ -5,136 +5,274 @@
     var samlRole = Context.Session.GetString("SAMLRole");
 }
 
-<link href="~/css/home-index.css" rel="stylesheet" />
-
-
-
+<link href="~/css/home-index.css" 
+      rel="stylesheet" 
+      asp-append-version="true" />
 
 <div class="container-fluid fw-bold">
+
     <div class="row align-items-center">
+
         <!-- First Column: MD Profile -->
         <div class="col-12 col-md-3 text-start">
             <div class="panel panel-default border">
+
                 <div class="panel-heading d-flex justify-content-center align-items-center">
                     <b class="m-0 text-white">MD</b>
                 </div>
+
                 <div class="panel-body text-center p-4">
-                    <img src="~/Images/profile/RCP-2902.webp" alt="MDprofile" class="imgfluid" loading="lazy" decoding="async">
+
+                    <img src="~/Images/profile/RCP-2902.webp"
+                         alt="MDprofile"
+                         class="imgfluid"
+                         loading="lazy"
+                         decoding="async" />
 
                     <div class="mt-2">
-                        <p class="fw-bold text-decoration-none">MAJ GEN TARANDEEP SINGH BAINS (RETD)</p>
+                        <p class="fw-bold text-decoration-none">
+                            MAJ GEN TARANDEEP SINGH BAINS (RETD)
+                        </p>
                     </div>
+
                 </div>
             </div>
         </div>
 
         <!-- Second Column: Image Slider -->
         <div class="col-12 col-md-6 text-center">
+
             <div class="slider border">
+
                 <div class="slides">
+
                     <div class="slide">
-                        <img src="~/Images/pics/agif.webp" alt="Slide 1" class="slider-img" loading="lazy" decoding="async">
+                        <img src="~/Images/pics/agif.webp"
+                             alt="Slide 1"
+                             class="slider-img"
+                             loading="lazy"
+                             decoding="async" />
                     </div>
+
                     <div class="slide">
-                        <img src="~/Images/pics/1a.webp" alt="Slide 2" class="slider-img" loading="lazy" decoding="async">
+                        <img src="~/Images/pics/1a.webp"
+                             alt="Slide 2"
+                             class="slider-img"
+                             loading="lazy"
+                             decoding="async" />
                     </div>
+
                     <div class="slide">
-                        <img src="~/Images/pics/1aaa.webp" alt="Slide 3" class="slider-img" loading="lazy" decoding="async">
+                        <img src="~/Images/pics/1aaa.webp"
+                             alt="Slide 3"
+                             class="slider-img"
+                             loading="lazy"
+                             decoding="async" />
                     </div>
+
                     <div class="slide">
-                        <img src="~/Images/pics/1aaaa.webp" alt="Slide 4" class="slider-img" loading="lazy" decoding="async">
+                        <img src="~/Images/pics/1aaaa.webp"
+                             alt="Slide 4"
+                             class="slider-img"
+                             loading="lazy"
+                             decoding="async" />
                     </div>
+
                 </div>
+
                 <div class="dots">
                     <span class="dot"></span>
                     <span class="dot"></span>
                     <span class="dot"></span>
                     <span class="dot"></span>
                 </div>
+
             </div>
         </div>
 
         <!-- Third Column: What's New -->
         <div class="col-12 col-md-3 text-end">
+
             <div class="panel panel-default border">
+
                 <div class="panel-heading d-flex justify-content-center align-items-center">
                     <b class="m-0 text-white">What's New</b>
                 </div>
+
                 <div class="panel-body p-0">
+
                     <div class="ticker-container h-100">
+
                         <ul id="ticker01" class="list-unstyled p-3 m-0">
+
                             <li class="mb-2">
-                                <img src="~/Images/new.gif" alt="new" class="me-2" />
-                                <a target="_blank" href="~/PdfViewer/SavingElement" class="text-decoration-none">Saving Element</a>
+
+                                <img src="~/Images/new.gif"
+                                     alt="new"
+                                     class="me-2" />
+
+                                <button type="button"
+                                        class="pdf-link text-decoration-none"
+                                        data-url="@Url.Content("~/PdfViewer/SavingElement")">
+                                    Saving Element
+                                </button>
+
                             </li>
+
                             <li class="mb-2">
-                                <img src="~/Images/new.gif" alt="new" class="me-2" />
-                                <a target="_blank" href="~/PdfViewer/AgifInfoBrochure" class="text-decoration-none">AGIF Info Brochure 2024</a>
+
+                                <img src="~/Images/new.gif"
+                                     alt="new"
+                                     class="me-2" />
+
+                                <button type="button"
+                                        class="pdf-link text-decoration-none"
+                                        data-url="@Url.Content("~/PdfViewer/AgifInfoBrochure")">
+                                    AGIF Info Brochure 2024
+                                </button>
+
                             </li>
+
                             <li class="mb-2">
-                                <img src="~/Images/new.gif" alt="new" class="me-2" />
-                                <a target="_blank" href="~/PdfViewer/GuidelinesUnitCdr" class="text-decoration-none">Guidelines for Unit Cdr Registration</a>
+
+                                <img src="~/Images/new.gif"
+                                     alt="new"
+                                     class="me-2" />
+
+                                <button type="button"
+                                        class="pdf-link text-decoration-none"
+                                        data-url="@Url.Content("~/PdfViewer/GuidelinesUnitCdr")">
+                                    Guidelines for Unit Cdr Registration
+                                </button>
+
                             </li>
+
                             <li class="mb-2">
-                                <img src="~/Images/new.gif" alt="new" class="me-2" />
-                                <a target="_blank" href="~/PdfViewer/UserManual" class="text-decoration-none">Guidelines for Applicant to apply online CA/PCA/HBA</a>
+
+                                <img src="~/Images/new.gif"
+                                     alt="new"
+                                     class="me-2" />
+
+                                <button type="button"
+                                        class="pdf-link text-decoration-none"
+                                        data-url="@Url.Content("~/PdfViewer/UserManual")">
+                                    Guidelines for Applicant to apply online CA/PCA/HBA
+                                </button>
+
                             </li>
+
                         </ul>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </div>
 
     <!-- Second Row -->
     <div class="row align-items-stretch">
+
         <!-- FAQ Column -->
         <div class="col-12 col-md-3 text-center">
+
             <div class="panel panel-default border second-row">
+
                 <div class="panel-heading d-flex justify-content-center align-items-center">
                     <b class="m-0 text-white">FAQ</b>
                 </div>
+
                 <div class="panel-body p-3">
-                   @*  <div class="h-100 text-start"> *@
-                        <ul class="list-styled">
-                            <li class="mb-2">
-                                <a href="~/PdfViewer/AGIFLoanInwardPaymentUsingNEFT" target="_blank" class="text-decoration-none">Claims</a>
-                            </li>
-                            <li class="mb-2">
-                                <a href="~/PdfViewer/FaqAdvancesGeneral" target="_blank" class="text-decoration-none">Advances General</a>
-                            </li>
-                            <li class="mb-2">
-                                <a href="~/PdfViewer/FaqHBA" target="_blank" class="text-decoration-none">House Building Advance (HBA)</a>
-                            </li>
-                            <li class="mb-2">
-                                <a href="~/PdfViewer/FaqCA" target="_blank" class="text-decoration-none">Conveyance Advance (CA)</a>
-                            </li>
-                            <li class="mb-2">
-                                <a href="~/PdfViewer/FaqPCA" target="_blank" class="text-decoration-none">Personal Computer Advance (PCA)</a>
-                            </li>
-                        </ul>
-                    @* </div> *@
+
+                    <ul class="list-styled">
+
+                        <li class="mb-2">
+
+                            <button type="button"
+                                    class="pdf-link text-decoration-none"
+                                    data-url="@Url.Content("~/PdfViewer/AGIFLoanInwardPaymentUsingNEFT")">
+                                Claims
+                            </button>
+
+                        </li>
+
+                        <li class="mb-2">
+
+                            <button type="button"
+                                    class="pdf-link text-decoration-none"
+                                    data-url="@Url.Content("~/PdfViewer/FaqAdvancesGeneral")">
+                                Advances General
+                            </button>
+
+                        </li>
+
+                        <li class="mb-2">
+
+                            <button type="button"
+                                    class="pdf-link text-decoration-none"
+                                    data-url="@Url.Content("~/PdfViewer/FaqHBA")">
+                                House Building Advance (HBA)
+                            </button>
+
+                        </li>
+
+                        <li class="mb-2">
+
+                            <button type="button"
+                                    class="pdf-link text-decoration-none"
+                                    data-url="@Url.Content("~/PdfViewer/FaqCA")">
+                                Conveyance Advance (CA)
+                            </button>
+
+                        </li>
+
+                        <li class="mb-2">
+
+                            <button type="button"
+                                    class="pdf-link text-decoration-none"
+                                    data-url="@Url.Content("~/PdfViewer/FaqPCA")">
+                                Personal Computer Advance (PCA)
+                            </button>
+
+                        </li>
+
+                    </ul>
+
                 </div>
+
             </div>
+
         </div>
 
         <!-- About Us Column -->
         <div class="col-12 col-md-6 text-center">
+
             <div class="panel panel-default border second-row">
+
                 <div class="panel-heading d-flex justify-content-center align-items-center">
                     <b class="m-0 text-white">About Us</b>
                 </div>
+
                 <div class="panel-body text-start p-3">
+
                     <p class="mb-0">
                         The Army Group Insurance Scheme is a group insurance cum savings scheme. It provides insurance and allied benefits to all ranks of the Indian Army. It is a society registered with the Registrar of Societies under the Registration of Societies Act (Act XX1) of 1860. It is operated entirely on the basis of monthly contributions by all ranks of the Army and is a self supporting and self sustaining organisation. AGIF is dynamic in its outlook and keeps revising its schemes to meet the aspirations and needs of its members. The entire cost of running the scheme i.e pay and allowances and maintenance charges of the organization are borne by the Fund.
-                     </p>
+                    </p>
+
                 </div>
+
             </div>
+
         </div>
 
     </div>
+
 </div>
 
 @section Scripts {
-    <script src="~/devjs/home-index.js"></script>
+    <script src="~/devjs/home-index.js"
+            asp-append-version="true"></script>
 }

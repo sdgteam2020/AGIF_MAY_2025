@@ -67,10 +67,10 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
                         <li class="nav-item">
-                            <a class="nav-link active fw-bold me-3" aria-current="page" href="/Default/Index">Home</a>
+                            <button type="button" class="nav-link active fw-bold me-3 border-0" aria-current="page" data-url="/Default/Index">Home</button>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link fw-bold me-3" href="/Default/AboutUs">AboutUs</a>
+                            <button type="button" class="nav-link fw-bold me-3 border-0" data-url="/Default/AboutUs">AboutUs</button>
                         </li>
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle fw-bold me-3"  id="navbarDropdownMenuLink" role="button" data-bs-toggle="dropdown">Benefits</a>
@@ -78,20 +78,20 @@
                                 <li>
                                     <a class="dropdown-item">While in Service &raquo;</a>
                                     <ul class="dropdown-menu dropdown-submenu">
-                                        <li><a class="dropdown-item" href="/Default/InsuranceCover">Insurance Cover</a></li>
-                                        <li><a class="dropdown-item" href="/Default/AdditionalInsuranceCovertoArmyAviationOfficers">Additional Insurance Cover to Army Aviation Officers</a></li>
-                                        <li><a class="dropdown-item" href="/Default/DisabilityBenefits">Disability Benefits</a></li>
-                                        <li><a class="dropdown-item" href="/Default/ExGratiaDisabilityAllowance">Ex-Gratia Disability Allowance</a></li>
-                                        <li><a class="dropdown-item" href="/Default/MaturityBenefits">Maturity Benefits</a></li>
-                                        <li><a class="dropdown-item" href="/Default/FinalWithdrawalfromMaturityBenefit">Final Withdrawal from Maturity Benefit</a></li>
-                                        <li><a class="dropdown-item" href="/Default/SustenanceAllowancetoDifferentlyAbledChildren">Sustenance Allowance to Differently Abled Children</a></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/InsuranceCover">Insurance Cover</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/AdditionalInsuranceCovertoArmyAviationOfficers">Additional Insurance Cover to Army Aviation Officers</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/DisabilityBenefits">Disability Benefits</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/ExGratiaDisabilityAllowance">Ex-Gratia Disability Allowance</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/MaturityBenefits">Maturity Benefits</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/FinalWithdrawalfromMaturityBenefit">Final Withdrawal from Maturity Benefit</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/SustenanceAllowancetoDifferentlyAbledChildren">Sustenance Allowance to Differently Abled Children</button></li>
                                     </ul>
                                 </li>
                                 <li>
                                     <a class="dropdown-item">After Retirement &raquo;</a>
                                     <ul class="dropdown-menu dropdown-submenu">
-                                        <li><a class="dropdown-item" href="/Default/ExtendedInsuranceScheme">Extended Insurance Scheme</a></li>
-                                        <li><a class="dropdown-item" href="/Default/SocialSecurityDepositsScheme">Social Security Deposits Scheme</a></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/ExtendedInsuranceScheme">Extended Insurance Scheme</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/SocialSecurityDepositsScheme">Social Security Deposits Scheme</button></li>
                                     </ul>
                                 </li>
                             </ul>
@@ -101,14 +101,14 @@
                                 Important Letters
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/AGIJournal" data-title="Important Letters">AGI Journal 2024</a></li>
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/AGIFLoanInwardPaymentUsingNEFT" data-title="Important Letters">Fraud in name of AGIF</a></li>
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/BenevolentReserveFund" data-title="Important Letters">Pre-EMI Revision : HBA</a></li>
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/Fraud" data-title="Important Letters">AGIF Loan : Inward Payment Using NEFT</a></li>
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/PreEmiRevision" data-title="Important Letters">Revision of Policy for Grant of HBA</a></li>
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/ProvisioningofITRebateCertificate" data-title="Important Letters">Review of HBA</a></li>
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/ReviewOfHBA" data-title="Important Letters">Benevolent Reserve Fund</a></li>
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/RevisedNominationForm" data-title="Important Letters">REVISED NOMINATION FORM 26 Mar 2019</a></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/AGIJournal")" data-title="Important Letters">AGI Journal 2024</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/AGIFLoanInwardPaymentUsingNEFT")" data-title="Important Letters">Fraud in name of AGIF</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/BenevolentReserveFund")" data-title="Important Letters">Pre-EMI Revision : HBA</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/Fraud")" data-title="Important Letters">AGIF Loan : Inward Payment Using NEFT</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/PreEmiRevision")" data-title="Important Letters">Revision of Policy for Grant of HBA</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/ProvisioningofITRebateCertificate")" data-title="Important Letters">Review of HBA</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/ReviewOfHBA")" data-title="Important Letters">Benevolent Reserve Fund</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/RevisedNominationForm")" data-title="Important Letters">REVISED NOMINATION FORM 26 Mar 2019</button></li>
                             </ul>
                         </li>
                         <li class="nav-item dropdown">
@@ -116,10 +116,10 @@
                                 Apply For Maturity
                             </a>
                             <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" target="_blank" href="~/PdfViewer/ClaimInstruction" data-title="Apply for Maturity">Gen Instr to fill Online CLAIM Application</a></li>
-                                <li><a class="dropdown-item" href="~/Claim/MaturityLoanType" data-title="Apply for Maturity">Online Maturity Application</a></li>
-                                <li><a class="dropdown-item" href="~/PdfViewer/MAWD" data-title="Apply for Maturity">Download Maturity withrawal Application</a></li>
-                                <li><a class="dropdown-item" href="/EmiCalculator/MaturityCalculator">Maturity Benefit Calculator</a></li>
+                                <li><button type="button" class="dropdown-item border-0" data-target="_blank" data-url="@Url.Content("~/PdfViewer/ClaimInstruction")" data-title="Apply for Maturity">Gen Instr to fill Online CLAIM Application</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-url="@Url.Content("~/Claim/MaturityLoanType")" data-title="Apply for Maturity">Online Maturity Application</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-url="@Url.Content("~/PdfViewer/MAWD")" data-title="Apply for Maturity">Download Maturity withrawal Application</button></li>
+                                <li><button type="button" class="dropdown-item border-0" data-url="/EmiCalculator/MaturityCalculator">Maturity Benefit Calculator</button></li>
 
                             </ul>
                         </li>
@@ -129,8 +129,8 @@
                                 <li>
                                     <a class="dropdown-item">HBA Application &raquo;</a>
                                     <ul class="dropdown-menu dropdown-submenu">
-                                        <li><a class="dropdown-item" href="/Default/HbaApplication">Gen Instr to Fill HBA Application</a></li>
-                                        <li><a class="dropdown-item" href="~/PdfViewer/HbaApplication">Download HBA Application</a></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="/Default/HbaApplication">Gen Instr to Fill HBA Application</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="@Url.Content("~/PdfViewer/HbaApplication")">Download HBA Application</button></li>
                                     </ul>
                                 </li>
                             </ul>
@@ -141,14 +141,14 @@
                                 <li>
                                     <a class="dropdown-item">Gen Instrs &raquo;</a>
                                     <ul class="dropdown-menu dropdown-submenu">
-                                        <li><a class="dropdown-item" href="~/PdfViewer/InstrHBA" target="_blank">House Loan (HBA)</a></li>
-                                        <li><a class="dropdown-item" href="~/PdfViewer/InstrCA" target="_blank">Car/Two Wheeler Loan (CA)</a></li>
-                                        <li><a class="dropdown-item" href="~/PdfViewer/InstrPCA" target="_blank">Computer Loan (PCA)</a></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="@Url.Content("~/PdfViewer/InstrHBA")" data-target="_blank">House Loan (HBA)</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="@Url.Content("~/PdfViewer/InstrCA")" data-target="_blank">Car/Two Wheeler Loan (CA)</button></li>
+                                        <li><button type="button" class="dropdown-item border-0" data-url="@Url.Content("~/PdfViewer/InstrPCA")" data-target="_blank">Computer Loan (PCA)</button></li>
                                     </ul>
                                 </li>
                                 <li>
-                                    <a class="dropdown-item" href="/OnlineApplication/LoanType">Online Application</a>
-                                    <a class="dropdown-item" href="/EmiCalculator/Calculator">Loan EMI Calculator</a>
+                                    <button type="button" class="dropdown-item border-0" data-url="/OnlineApplication/LoanType">Online Application</button>
+                                    <button type="button" class="dropdown-item border-0" data-url="/EmiCalculator/Calculator">Loan EMI Calculator</button>
                                 </li>
                             </ul>
 
@@ -163,16 +163,16 @@
                                 if (isActive == true)
                                 {
                                     <li class="nav-item">
-                                        <a class="nav-link fw-bold bg-danger" href="~/Home/Index">DashBoard</a>
+                                        <button type="button" class="nav-link fw-bold bg-danger border-0" data-url="@Url.Content("~/Home/Index")">DashBoard</button>
                                     </li>
                                     <li>
-                                        <a class="nav-link fw-bold" href="~/Account/FinalLogout"> Sign Out </a>
+                                        <button type="button" class="nav-link fw-bold border-0" data-url="@Url.Content("~/Account/FinalLogout")"> Sign Out </button>
                                     </li>
                                 }
                                 else
                                 {
                                     <li>
-                                        <a class="nav-link fw-bold" href="~/Account/FinalLogout"> Sign Out </a>
+                                        <button type="button" class="nav-link fw-bold border-0" data-url="@Url.Content("~/Account/FinalLogout")"> Sign Out </button>
                                     </li>
                                 }
                                 
@@ -180,14 +180,14 @@
                             else
                             {
                                 <li class="nav-item">
-                                    <a class="nav-link fw-bold" href="~/Account/Login">Login</a>
+                                    <button type="button" class="nav-link fw-bold border-0" data-url="@Url.Content("~/Account/Login")">Login</button>
                                 </li>
                                 
                             }
 
                         }
                         <li class="nav-item">
-                            <a class="nav-link fw-bold text-nowrap" href="~/Default/CheckApplicationStatus"> Application Status</a>
+                            <button type="button" class="nav-link fw-bold text-nowrap border-0" data-url="@Url.Content("~/Default/CheckApplicationStatus")"> Application Status</button>
                         </li>
                         <!-- ... other code ... -->
 
